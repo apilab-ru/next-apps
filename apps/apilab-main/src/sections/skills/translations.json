@@ -1,5 +1,27 @@
 {
   "sectionTitle": { "ru": "Навыки", "en": "Skills" },
   "showCoreSkills": { "ru": "Основные навыки", "en": "Core skills" },
-  "showMoreSkills": { "ru": "Больше навыков", "en": "More skills" }
+  "showMoreSkills": { "ru": "Больше навыков", "en": "More skills" },
+  "categories": {
+    "frontend": {
+      "ru": "Frontend и управление состоянием",
+      "en": "Frontend & State Management"
+    },
+    "architecture": {
+      "ru": "Архитектура и сборка",
+      "en": "Architecture & Build Tools"
+    },
+    "testing": {
+      "ru": "Тестирование и UI-разработка",
+      "en": "Testing & UI Development"
+    },
+    "backend": {
+      "ru": "Backend и инфраструктура",
+      "en": "Backend & Infrastructure"
+    },
+    "realtime": {
+      "ru": "Real-time взаимодействие",
+      "en": "Real-time Communication"
+    }
+  }
 }

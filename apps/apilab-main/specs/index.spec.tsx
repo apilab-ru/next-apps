@@ -43,6 +43,38 @@ describe('Page', () => {
     ).toBeTruthy();
   });
 
+  it('should render core skills and categorized additional skills', () => {
+    render(<EnglishPage />);
+    const skills = document.getElementById('skills');
+    if (!skills) throw new Error('No skills section');
+
+    const core = Array.from(
+      skills.querySelectorAll('.skills__row > .skills__item'),
+      (item) => item.textContent,
+    );
+    expect(core).toEqual([
+      'TypeScript', 'JavaScript', 'Angular', 'React', 'Next.js', 'RxJS',
+    ]);
+
+    const categories = Array.from(
+      skills.querySelectorAll('.skills__category-title'),
+      (title) => title.textContent,
+    );
+    expect(categories).toEqual([
+      'Frontend & State Management',
+      'Architecture & Build Tools',
+      'Testing & UI Development',
+      'Backend & Infrastructure',
+      'Real-time Communication',
+    ]);
+
+    // Every listed skill has an icon, and removed skills are gone.
+    const items = skills.querySelectorAll('.skills__list-item');
+    expect(items).toHaveLength(25);
+    items.forEach((item) => expect(item.querySelector('svg')).toBeTruthy());
+    expect(skills.textContent).not.toMatch(/npm|ESLint|Prettier/);
+  });
+
   it('should keep expanded sections after switching language', () => {
     const { rerender } = render(<Page />);
     const sections = ['other-skills', 'extra-experience', 'extra-projects'];

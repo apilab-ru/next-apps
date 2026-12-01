@@ -24,7 +24,7 @@ export function SkillsToggle({
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
-        {children}
+        <div className="skills__second-content">{children}</div>
       </div>
 
       <button

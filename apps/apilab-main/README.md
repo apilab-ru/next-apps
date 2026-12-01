@@ -74,6 +74,21 @@ ready-made strings as props from their server parent.
 `/` and `/en` are separate static pages that pass `language` down from
 `src/app/page.tsx` and `src/app/en/page.tsx`.
 
+## Skill icons
+
+Each skill icon is a separate local SVG in `public/img/skills/`, imported as a
+React component via SVGR (no runtime CDN, no icon library dependency). Icons use
+`currentColor`; brand colours are set in `src/sections/skills/skills.scss`.
+
+- Brand logos — [Simple Icons](https://simpleicons.org/) 16.39.0 (CC0 1.0);
+  the logos themselves remain trademarks of their owners;
+- Playwright — [Devicon](https://devicon.dev/) 2.18.0, `plain` variant (MIT);
+- Concepts without an official logo (Microfrontends, SSR / SSG, WebSocket,
+  Long Polling) — [Lucide](https://lucide.dev/) 1.85.0 (ISC).
+
+Brand colours that are too dark for the dark background (Nx, Next.js, Sentry,
+WebRTC) use `var(--color-text-primary)` instead, to keep at least 3:1 contrast.
+
 ## Requirements
 
 - Node.js 22.23.2 (CI uses Node.js 22);

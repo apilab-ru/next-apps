@@ -108,9 +108,6 @@
       color: #f05032;
     }
 
-    &.--eslint {
-      color: #4b32c3;
-    }
 
     &.--jest {
       color: #c21325;
@@ -120,17 +117,15 @@
       color: #ba2bd2;
     }
 
-    &.--npm {
-      color: #cb3837;
+
+    // Brand navy/black is nearly invisible on the dark background
+    // (contrast < 1.6:1), so these use the text colour like Next.js does.
+    &.--nx,
+    &.--sentry,
+    &.--webrtc {
+      color: var(--color-text-primary);
     }
 
-    &.--nx {
-      color: #143055;
-    }
-
-    &.--prettier {
-      color: #f7b93e;
-    }
 
     &.--reactivex {
       color: #b7178c;
@@ -140,8 +135,75 @@
       color: #8dd6f9;
     }
 
+    &.--mobx {
+      color: #ff9955;
+    }
+
+    &.--tanstackquery {
+      color: #ff4154;
+    }
+
+    &.--vite {
+      color: #9135ff;
+    }
+
+    &.--playwright {
+      color: #2ead33;
+    }
+
+    &.--cypress {
+      color: #69d3a7;
+    }
+
+    &.--storybook {
+      color: #ff4785;
+    }
+
+    &.--nestjs {
+      color: #e0234e;
+    }
+
+    &.--postgresql {
+      color: #4169e1;
+    }
+
+    &.--gitlab {
+      color: #fc6d26;
+    }
+
+    // Firebase amber (brand palette), as in the mockup.
+    &.--firebase {
+      color: #ffca28;
+    }
+
+    // Concepts without an official logo (Lucide outline icons).
+    &.--microfrontends,
+    &.--ssr-ssg,
+    &.--websocket,
+    &.--long-polling {
+      color: var(--color-text-secondary);
+    }
+
+    &--small {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+
+      @media (max-width: 640px) {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
     .skills__item:hover & {
       @media (min-width: 1280px) {
+        color: var(--color-primary);
+      }
+    }
+
+    // Colour changes together with the row scale (same breakpoint).
+    .skills__list-item:hover & {
+      @media (min-width: 641px) {
         color: var(--color-primary);
       }
     }
@@ -155,8 +217,8 @@
 
     @media (max-width: 640px) {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 12px;
       margin: 28px 0 20px;
     }
   }
@@ -172,25 +234,101 @@
   }
 
   &__second {
-    max-height: 0;
-    transition: 0.6s;
-    overflow: hidden;
-
-    @media (max-width: 640px) {
-      transition: max-height 0.55s ease;
-    }
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.5s ease,
+      opacity 0.35s ease,
+      visibility 0s linear 0.5s;
 
     &.--opened {
-      max-height: 100px;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.5s ease,
+        opacity 0.4s ease 0.08s,
+        visibility 0s;
+    }
+  }
 
-      @media (max-width: 640px) {
-        max-height: 480px;
-      }
+  &__second-content {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    // Same centred column as the core row above, as in the mockup.
+    max-width: 720px;
+    margin: 48px auto 40px;
+
+    @media (max-width: 640px) {
+      gap: 36px;
+      margin: 40px 0 32px;
+    }
+  }
+
+  &__category-title {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border-hover);
+    color: var(--color-text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    @media (max-width: 640px) {
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      font-size: 15px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+
+    @media (max-width: 640px) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 8px;
+      padding: 0;
+    }
+  }
+
+  // Same look and hover as the core items, just smaller.
+  &__list-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 56px;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+    transition: 0.5s;
+
+    @media (max-width: 640px) {
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 12px;
     }
 
-    .skills__row {
+    &:hover {
+      transform: scale(1.2);
+
       @media (max-width: 640px) {
-        margin-top: 8px;
+        transform: none;
       }
     }
   }
@@ -198,6 +336,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .skills__item,
+  .skills__list-item,
   .skills__icon,
   .skills__second {
     transition: none;
