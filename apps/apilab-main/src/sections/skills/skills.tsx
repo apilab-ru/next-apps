@@ -1,9 +1,7 @@
-'use client';
-
 import './skills.scss';
 import { SkillIcon } from './icons';
-import { useState } from 'react';
-import { useI18n } from '@/i18n/i18n';
+import SkillsToggle from './skills-toggle';
+import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
 const mainSkills = [
@@ -30,55 +28,37 @@ const otherSkills = [
   { skill: 'Webpack', class: 'webpack' },
 ];
 
-export function Skills() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { translate } = useI18n();
-  const t = (key: string) => translate(translations, key);
+function SkillsRow({ skills }: { skills: typeof mainSkills }) {
+  return (
+    <div className="skills__row">
+      {skills.map((item) => (
+        <div className="skills__item" key={item.class}>
+          <SkillIcon
+            className={'skills__icon --' + item.class}
+            name={item.class}
+          />
+          <div className="skills__title">{item.skill}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Skills({ language }: { language: Language }) {
+  const { t } = getTranslator(translations, language);
 
   return (
     <section className="skills" id="skills" data-scroll-section>
       <h2 className="section-title">{t('sectionTitle')}</h2>
 
-      <div className="skills__row">
-        {mainSkills.map((item) => (
-          <div className="skills__item" key={item.class}>
-            <SkillIcon
-              className={'skills__icon --' + item.class}
-              name={item.class}
-            />
-            <div className="skills__title">{item.skill}</div>
-          </div>
-        ))}
-      </div>
+      <SkillsRow skills={mainSkills} />
 
-      <div
-        className={`skills__second ${isOpen ? '--opened' : ''}`}
-        id="other-skills"
-        aria-hidden={!isOpen}
-        inert={!isOpen}
+      <SkillsToggle
+        showMoreLabel={t('showMoreSkills')}
+        showCoreLabel={t('showCoreSkills')}
       >
-        <div className="skills__row">
-          {otherSkills.map((item) => (
-            <div className="skills__item" key={item.class}>
-              <SkillIcon
-                className={'skills__icon --' + item.class}
-                name={item.class}
-              />
-              <div className="skills__title">{item.skill}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <button
-        className="button skills__control"
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls="other-skills"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? t('showCoreSkills') : t('showMoreSkills')}
-      </button>
+        <SkillsRow skills={otherSkills} />
+      </SkillsToggle>
     </section>
   );
 }

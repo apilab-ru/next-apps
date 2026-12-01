@@ -1,13 +1,10 @@
-'use client';
-
 import './about.scss';
 import AboutStat from './about-stat/about-stat';
-import { useI18n } from '@/i18n/i18n';
+import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
-export function About() {
-  const { translate } = useI18n();
-  const t = (key: string) => translate(translations, key);
+export function About({ language }: { language: Language }) {
+  const { t } = getTranslator(translations, language);
 
   return (
     <section className="about" id="about" data-scroll-section>
@@ -20,7 +17,7 @@ export function About() {
           {t('approach')}
         </p>
 
-        <AboutStat />
+        <AboutStat language={language} />
       </div>
     </section>
   );

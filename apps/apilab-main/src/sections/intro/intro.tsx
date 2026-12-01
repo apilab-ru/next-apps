@@ -1,7 +1,5 @@
-'use client';
-
 import './intro.scss';
-import { useI18n } from '@/i18n/i18n';
+import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
 const links = [
@@ -25,9 +23,8 @@ const links = [
 const transparentPixel =
   'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 
-export function Intro() {
-  const { translate } = useI18n();
-  const t = (key: string) => translate(translations, key);
+export function Intro({ language }: { language: Language }) {
+  const { t } = getTranslator(translations, language);
 
   return (
     <section className="intro" id="intro" data-scroll-section>

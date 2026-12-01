@@ -1,8 +1,6 @@
-'use client';
-
 import * as Tooltip from '@radix-ui/react-tooltip';
 import './about-stat.scss';
-import { useI18n } from '@/i18n/i18n';
+import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
 type AboutStat = {
@@ -31,9 +29,10 @@ const stats: AboutStat[] = [
   },
 ];
 
-export function AboutStat() {
-  const { translate } = useI18n();
-  const t = (key: string) => translate(translations, key);
+// Radix Tooltip parts are client components themselves, so this stays a
+// server component and only the tooltip behaviour is hydrated.
+export function AboutStat({ language }: { language: Language }) {
+  const { t } = getTranslator(translations, language);
 
   return (
     <div className="about-stat">

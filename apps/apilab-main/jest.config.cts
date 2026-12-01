@@ -13,6 +13,9 @@ const config = {
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
   coverageDirectory: '../../coverage/apps/apilab-main',
   testEnvironment: 'jsdom',
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
 };
 
 const jestConfig = createJestConfig(config);
@@ -25,5 +28,11 @@ module.exports = async () => {
       value[1] = { ...value[1], resolvedBaseUrl: undefined };
     }
   }
+  // next/jest maps .svg to a static-image object; SVGR components need a
+  // component stub, and this mapping has to come before next/jest's own.
+  resolved.moduleNameMapper = {
+    '\\.svg$': '<rootDir>/specs/svg-mock.tsx',
+    ...resolved.moduleNameMapper,
+  };
   return resolved;
 };

@@ -2,24 +2,18 @@ import Image from 'next/image';
 import { formatDate } from '@/helpers/formatDate';
 import { formatDuration } from '@/helpers/formatDuration';
 import type { ExpItem } from './model';
-import { useI18n } from '@/i18n/i18n';
+import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
 interface ExperienceItemProps {
   item: ExpItem;
-  isHidden?: boolean;
+  language: Language;
 }
 
-export function ExperienceItem({
-  item,
-  isHidden = false,
-}: ExperienceItemProps) {
-  const { language, translate, translateList } = useI18n();
+export function ExperienceItem({ item, language }: ExperienceItemProps) {
+  const { t, list } = getTranslator(translations, language);
   const itemPath = `items.${item.id}`;
-  const descriptions = translateList(
-    translations,
-    `${itemPath}.description`,
-  );
+  const descriptions = list(`${itemPath}.description`);
   const tooltipId = `experience-duration-${item.from}`;
 
   return (
@@ -31,15 +25,15 @@ export function ExperienceItem({
             <span className="experience__company-logo">
               <Image src={item.logo} alt="" width={22} height={22} />
             </span>
-            {translate(translations, `${itemPath}.company`)}
+            {t(`${itemPath}.company`)}
           </h3>
           <p className="experience__position">
-            {translate(translations, `${itemPath}.position`)}
+            {t(`${itemPath}.position`)}
           </p>
         </div>
         <span
           className="experience__period"
-          tabIndex={isHidden ? -1 : 0}
+          tabIndex={0}
           aria-describedby={tooltipId}
         >
           <time dateTime={item.from}>{formatDate(item.from, language)}</time>
@@ -47,7 +41,7 @@ export function ExperienceItem({
           {item.to ? (
             <time dateTime={item.to}>{formatDate(item.to, language)}</time>
           ) : (
-            translate(translations, 'section.present')
+            t('section.present')
           )}
           <span
             className="experience__duration-tooltip"
