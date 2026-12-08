@@ -32,6 +32,54 @@
         }
       ]
     },
+    "filecab": {
+      "title": {
+        "ru": "Filecab",
+        "en": "Filecab"
+      },
+      "description": {
+        "ru": "Личный список аниме, фильмов и сериалов: расширение Chrome и сайт с синхронизацией.",
+        "en": "A personal watchlist for anime, films and TV series: a Chrome extension and a website with sync."
+      },
+      "details": [
+        {
+          "text": {
+            "ru": "Расширение Chrome и сайт для ведения личного списка аниме, фильмов и сериалов. Расширение работает офлайн, а вход через Google включает облачную синхронизацию между устройствами.",
+            "en": "A Chrome extension and a website for keeping a personal list of anime, films and TV series. The extension works offline, and signing in with Google adds cloud sync between devices."
+          }
+        },
+        {
+          "text": {
+            "ru": "Библиотека со статусами, прогрессом просмотра, оценками, фильтрами и сортировкой.",
+            "en": "A library with statuses, watch progress, ratings, filters and sorting."
+          }
+        },
+        {
+          "text": {
+            "ru": "Добавление тайтла в один клик: расширение распознаёт открытую страницу и предлагает подходящую запись из каталога.",
+            "en": "One-click capture: the extension reads the open page and suggests the matching catalog entry."
+          }
+        },
+        {
+          "text": {
+            "ru": "Редактирование записи: статус, оценка, прогресс, комментарий и ссылка для просмотра.",
+            "en": "Entry editing: status, rating, progress, comment and viewing link."
+          }
+        },
+        {
+          "text": {
+            "ru": "Привязка записи к каталогу Kinopoisk, Smotret Anime или Shikimori для получения метаданных.",
+            "en": "Linking an entry to a Kinopoisk, Smotret Anime or Shikimori catalog title to fetch metadata."
+          }
+        },
+        {
+          "text": {
+            "ru": "Тёмная тема.",
+            "en": "Dark theme."
+          }
+        }
+      ]
+    },
     "bsab": {
       "title": {
         "ru": "React/Nest Parser",

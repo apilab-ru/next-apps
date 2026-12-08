@@ -33,6 +33,41 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     githubHref: 'https://github.com/apilab-ru/next-apps',
   },*/
   {
+    id: 'filecab',
+    title: 'Filecab',
+    description: 'Личный список аниме, фильмов и сериалов: расширение Chrome и сайт с синхронизацией.',
+    image: '/img/projects/details/filecab/light.jpg',
+    stack: ['React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'RxDB', 'Nx'],
+    date: '2026-11-01',
+    details: [
+      {
+        text: 'Расширение Chrome и сайт для ведения личного списка аниме, фильмов и сериалов. Расширение работает офлайн, а вход через Google включает облачную синхронизацию между устройствами.',
+      },
+      {
+        text: 'Библиотека со статусами, прогрессом просмотра, оценками, фильтрами и сортировкой.',
+        image: '/img/projects/details/filecab/light.jpg',
+      },
+      {
+        text: 'Добавление тайтла в один клик: расширение распознаёт открытую страницу и предлагает подходящую запись из каталога.',
+        image: '/img/projects/details/filecab/popup.jpg',
+      },
+      {
+        text: 'Редактирование записи: статус, оценка, прогресс, комментарий и ссылка для просмотра.',
+        image: '/img/projects/details/filecab/entry-editor.jpg',
+      },
+      {
+        text: 'Привязка записи к каталогу Kinopoisk, Smotret Anime или Shikimori для получения метаданных.',
+        image: '/img/projects/details/filecab/catalog-match-resolve-dialog.jpg',
+      },
+      {
+        text: 'Тёмная тема.',
+        image: '/img/projects/details/filecab/dark.jpg',
+      },
+    ],
+    href: 'https://filecab.apilab.ru',
+    githubHref: 'https://github.com/apilab-ru/filecab',
+  },
+  {
     id: 'bsab',
     title: 'React/Nest Parser',
     description: 'Парсинг и поиск карт Beat Saber с расширенными фильтрами.',
