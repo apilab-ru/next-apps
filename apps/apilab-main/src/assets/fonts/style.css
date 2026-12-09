@@ -35,3 +35,14 @@
 .icon-embed2:before {
   content: '\ea80';
 }
+
+/* CV icon is not part of the icomoon font: drawn from an SVG mask. */
+.icon-cv:before {
+  content: '';
+  display: block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: url('/img/cv-icon.svg') center / contain no-repeat;
+  mask: url('/img/cv-icon.svg') center / contain no-repeat;
+}

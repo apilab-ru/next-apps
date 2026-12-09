@@ -18,6 +18,11 @@ const links = [
     label: 'Telegram',
     link: 'https://t.me/apilab',
   },
+  {
+    name: 'cv',
+    label: 'CV',
+    link: '/Viktor_Zakharov_Full_Stack_Engineer_CV.pdf',
+  },
 ];
 
 const transparentPixel =
