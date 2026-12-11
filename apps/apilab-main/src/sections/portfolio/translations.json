@@ -82,36 +82,42 @@
     },
     "bsab": {
       "title": {
-        "ru": "React/Nest Parser",
-        "en": "React/Nest Parser"
+        "ru": "Bsab Maps",
+        "en": "Bsab Maps"
       },
       "description": {
-        "ru": "Парсинг и поиск карт Beat Saber с расширенными фильтрами.",
-        "en": "Beat Saber map parsing and search with advanced filters."
+        "ru": "Каталог карт Beat Saber: поиск, фильтры, предпросмотр и установка в игру.",
+        "en": "A Beat Saber map catalogue with search, filters, preview and in-game install."
       },
       "details": [
         {
           "text": {
-            "ru": "Приложение для парсинга и поиска карт Beat Saber с продвинутой системой фильтров.",
-            "en": "An application for parsing and searching Beat Saber maps with an advanced filtering system."
+            "ru": "Веб-каталог пользовательских карт Beat Saber. Бэкенд на NestJS регулярно собирает карты из BeatSaver и дополняет их рейтинговыми данными BeatLeader. Отдельное локальное приложение управляет установленными картами, плейлистами и видео Cinema.",
+            "en": "A web catalogue of custom Beat Saber maps. The NestJS backend regularly collects maps from BeatSaver and adds ranked data from BeatLeader. A separate local app manages installed maps, playlists and Cinema videos."
           }
         },
         {
           "text": {
-            "ru": "Локальный прокси скачивает каталог карт с сервера и ускоряет последующую загрузку.",
-            "en": "A local proxy downloads the map catalog and speeds up subsequent loading."
+            "ru": "Список карт с рейтингом, сложностями, BPM, длительностью и тегами. Поиск, сортировка и фильтры сохраняются в ссылке.",
+            "en": "A map list with scores, difficulties, BPM, duration and tags. Search, sorting and filters are kept in the URL."
           }
         },
         {
           "text": {
-            "ru": "Каталог и поиск карт.",
-            "en": "Map catalog and search."
+            "ru": "Фильтры по тегам, NPS, BPM, длительности, рейтингу и дате. Теги стилей и жанров можно включать и исключать.",
+            "en": "Filters by tags, NPS, BPM, duration, score and date. Style and genre tags can be included or excluded."
           }
         },
         {
           "text": {
-            "ru": "Расширенные фильтры.",
-            "en": "Advanced filters."
+            "ru": "Предпросмотр карты во встроенном 3D-плеере ArcViewer, скачивание и установка в игру.",
+            "en": "Map preview in the embedded ArcViewer 3D player, with download and in-game install."
+          }
+        },
+        {
+          "text": {
+            "ru": "Тёмная тема.",
+            "en": "Dark theme."
           }
         }
       ]

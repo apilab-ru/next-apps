@@ -69,31 +69,35 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'bsab',
-    title: 'React/Nest Parser',
-    description: 'Парсинг и поиск карт Beat Saber с расширенными фильтрами.',
+    title: 'Bsab Maps',
+    description: 'Каталог карт Beat Saber: поиск, фильтры, предпросмотр и установка в игру.',
     image: '/img/projects/details/bsab/list.jpg',
     stack: ['React', 'NestJS', 'TypeScript', 'MySQL'],
     date: '2023-03-06',
     details: [
       {
-        text: 'Приложение для парсинга и поиска карт Beat Saber с продвинутой системой фильтров.',
+        text: 'Веб-каталог пользовательских карт Beat Saber. Бэкенд на NestJS регулярно собирает карты из BeatSaver и дополняет их рейтинговыми данными BeatLeader. Отдельное локальное приложение управляет установленными картами, плейлистами и видео Cinema.',
       },
       {
-        text: 'Локальный прокси скачивает каталог карт с сервера и ускоряет последующую загрузку.',
-        image: '/img/projects/details/bsab/parser.jpg',
-      },
-      {
-        text: 'Каталог и поиск карт.',
+        text: 'Список карт с рейтингом, сложностями, BPM, длительностью и тегами. Поиск, сортировка и фильтры сохраняются в ссылке.',
         image: '/img/projects/details/bsab/list.jpg',
       },
       {
-        text: 'Расширенные фильтры.',
+        text: 'Фильтры по тегам, NPS, BPM, длительности, рейтингу и дате. Теги стилей и жанров можно включать и исключать.',
         image: '/img/projects/details/bsab/filter.jpg',
+      },
+      {
+        text: 'Предпросмотр карты во встроенном 3D-плеере ArcViewer, скачивание и установка в игру.',
+        image: '/img/projects/details/bsab/player.jpg',
+      },
+      {
+        text: 'Тёмная тема.',
+        image: '/img/projects/details/bsab/dark.jpg',
       },
     ],
     href: 'https://bsab.apilab.ru/',
     githubHref: 'https://github.com/apilab-ru/bsab',
-    swaggerHref: 'https://api.apilab.ru/bsab/swagger#/',
+    swaggerHref: 'https://api2.apilab.ru/bsab/swagger#/',
   },
   {
     id: 'json-editor',
@@ -182,7 +186,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     ],
     githubHref: 'https://github.com/apilab-ru/frontend-monorepo',
-    swaggerHref: 'https://api.apilab.ru/file-cab/swagger#/',
+    swaggerHref: 'https://api2.apilab.ru/file-cab/swagger#/',
   },
   {
     id: 'record',
