@@ -5,7 +5,8 @@
   "scripts": {
     "apilab-main": "nx dev apilab-main",
     "build:apilab-main": "nx build apilab-main",
-    "build:apilab-main:ssg": "node tools/build-apilab-main-ssg.mjs"
+    "build:apilab-main:ssg": "node tools/build-apilab-main-ssg.mjs",
+    "deploy:apilab-main": "npx --yes wrangler@4.176.0 deploy"
   },
   "private": true,
   "devDependencies": {
