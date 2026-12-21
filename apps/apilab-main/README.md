@@ -7,7 +7,7 @@ Production: https://apilab.ru/ (Russian) and https://apilab.ru/en (English).
 ## Solutions used:
 
 - **Static export (SSG)** — the whole site is prebuilt to plain HTML/CSS/JS and
-  deployed over FTP, so no Node.js server is needed in production;
+  served by Cloudflare Workers Static Assets, so no Node.js server is needed in production;
 - **Server components first** — sections are React Server Components rendered at
   build time; only interactive parts (menu, toggles, tooltips, project modal,
   scroll sync) are small client components. Server-rendered content is passed
@@ -149,22 +149,22 @@ can be hosted on GitHub Pages or any other static hosting.
 
 ## Deployment
 
-The workflow `.github/workflows/deploy-apilab-main.yml` builds the static export,
-stores it as a GitHub Actions artifact and uploads it to the server over FTP. It runs
-on pushes to `master` that touch `apilab-main` (or shared workspace config), and can
-also be started manually via `workflow_dispatch`.
+Cloudflare Workers Builds connects to `apilab-ru/next-apps` on `master`.
+It builds the static export with `npm run build:apilab-main:ssg` and deploys
+`apps/apilab-main/out` with `npm run deploy:apilab-main`. The root
+`wrangler.jsonc` defines the Worker and static asset routing. The free Workers
+plan serves requests directly from its static assets.
 
-Create a GitHub Environment named `production` with the following secrets:
+The GitHub Actions workflow `.github/workflows/deploy-apilab-main.yml` still
+builds and archives the static export for verification. Production deployment
+is managed by Cloudflare Workers Builds.
 
-- `FTP_SERVER` — FTP server IP address;
-- `FTP_USERNAME` — FTP login;
-- `FTP_PASSWORD` — FTP password;
-- `FTP_TARGET_DIR` — site directory on the FTP server.
+An authorized developer can also deploy manually after building the export:
 
-The deployment uploads files only into `FTP_TARGET_DIR`: it creates and overwrites
-files from the fresh build but never deletes files or directories on the server.
-Neighbouring domains and subdomains are therefore left untouched, while site files
-with matching names are updated.
+```bash
+npm run build:apilab-main:ssg
+npm run deploy:apilab-main
+```
 
 ## Nx
 
