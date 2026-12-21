@@ -248,7 +248,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'CRM языковой школы с расписанием, статистикой и пятью ролями.',
     image: '/img/projects/details/crm-lang/dashboard.png',
-    stack: ['Angular', 'PHP', 'MySQL', 'Swagger'],
+    stack: ['Angular', 'PHP', 'Symfony', 'MySQL', 'Swagger'],
     date: '2018-06-01',
     details: [
       {
@@ -280,6 +280,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     ],
     href: 'https://crm-lang.apilab.ru/',
+    githubHref: 'https://github.com/apilab-ru/crm-lang-school',
   },
   {
     id: 'time',

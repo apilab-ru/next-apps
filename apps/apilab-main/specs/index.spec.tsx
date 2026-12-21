@@ -70,7 +70,7 @@ describe('Page', () => {
 
     // Every listed skill has an icon, and removed skills are gone.
     const items = skills.querySelectorAll('.skills__list-item');
-    expect(items).toHaveLength(25);
+    expect(items).toHaveLength(27);
     items.forEach((item) => expect(item.querySelector('svg')).toBeTruthy());
     expect(skills.textContent).not.toMatch(/npm|ESLint|Prettier/);
   });

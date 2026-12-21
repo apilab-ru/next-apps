@@ -53,6 +53,8 @@ const skillCategories: { key: string; skills: Skill[] }[] = [
     skills: [
       { skill: 'Node.js', icon: 'nodejs' },
       { skill: 'NestJS', icon: 'nestjs' },
+      { skill: 'PHP', icon: 'php' },
+      { skill: 'Symfony', icon: 'symfony' },
       { skill: 'PostgreSQL', icon: 'postgresql' },
       { skill: 'Docker', icon: 'docker' },
       { skill: 'Git', icon: 'git' },

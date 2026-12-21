@@ -16,12 +16,14 @@ import NextdotjsLogo from '../../../public/img/skills/nextdotjs.svg';
 import NgrxLogo from '../../../public/img/skills/ngrx.svg';
 import NodedotjsLogo from '../../../public/img/skills/nodedotjs.svg';
 import NxLogo from '../../../public/img/skills/nx.svg';
+import PhpLogo from '../../../public/img/skills/php.svg';
 import PlaywrightLogo from '../../../public/img/skills/playwright.svg';
 import PostgresqlLogo from '../../../public/img/skills/postgresql.svg';
 import ReactLogo from '../../../public/img/skills/react.svg';
 import ReactivexLogo from '../../../public/img/skills/reactivex.svg';
 import SentryLogo from '../../../public/img/skills/sentry.svg';
 import StorybookLogo from '../../../public/img/skills/storybook.svg';
+import SymfonyLogo from '../../../public/img/skills/symfony.svg';
 import TanstackQueryLogo from '../../../public/img/skills/tanstackquery.svg';
 import TypescriptLogo from '../../../public/img/skills/typescript.svg';
 import ViteLogo from '../../../public/img/skills/vite.svg';
@@ -54,6 +56,7 @@ const icons: Record<string, ComponentType<IconProps>> = {
   ngrx: NgrxLogo,
   nodejs: NodedotjsLogo,
   nx: NxLogo,
+  php: PhpLogo,
   playwright: PlaywrightLogo,
   postgresql: PostgresqlLogo,
   react: ReactLogo,
@@ -61,6 +64,7 @@ const icons: Record<string, ComponentType<IconProps>> = {
   sentry: SentryLogo,
   'ssr-ssg': SsrSsgIcon,
   storybook: StorybookLogo,
+  symfony: SymfonyLogo,
   tanstackquery: TanstackQueryLogo,
   typescript: TypescriptLogo,
   vite: ViteLogo,

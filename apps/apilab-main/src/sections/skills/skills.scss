@@ -122,6 +122,7 @@
     // (contrast < 1.6:1), so these use the text colour like Next.js does.
     &.--nx,
     &.--sentry,
+    &.--symfony,
     &.--webrtc {
       color: var(--color-text-primary);
     }
@@ -161,6 +162,10 @@
 
     &.--nestjs {
       color: #e0234e;
+    }
+
+    &.--php {
+      color: #777bb4;
     }
 
     &.--postgresql {
