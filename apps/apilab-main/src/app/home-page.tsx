@@ -18,12 +18,12 @@ export function HomePage({ language }: { language: Language }) {
       <ScrollHashSync />
       <main>
         <Intro language={language} />
-        <About language={language} />
-        <Skills language={language} />
-        <Experience language={language} />
         <Portfolio language={language} />
+        <Experience language={language} />
+        <Skills language={language} />
+        <About language={language} />
       </main>
-      <Footer />
+      <Footer language={language} />
     </div>
   );
 }

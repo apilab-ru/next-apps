@@ -24,6 +24,7 @@ function isActiveSection(sections: string[], active: string): boolean {
 export function MenuView({ language, navigationLabel, items }: MenuViewProps) {
   const router = useRouter();
   const [currentSection, setCurrentSection] = useState('intro');
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, debounceActiveSection] = useDebouncedValue(
     currentSection,
     200,
@@ -34,11 +35,18 @@ export function MenuView({ language, navigationLabel, items }: MenuViewProps) {
       setCurrentSection(window.location.hash.slice(1) || 'intro');
     };
 
+    const updateScrolled = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+
     updateCurrentSection();
+    updateScrolled();
     window.addEventListener('hashchange', updateCurrentSection);
+    window.addEventListener('scroll', updateScrolled, { passive: true });
 
     return () => {
       window.removeEventListener('hashchange', updateCurrentSection);
+      window.removeEventListener('scroll', updateScrolled);
     };
   }, []);
 
@@ -59,51 +67,53 @@ export function MenuView({ language, navigationLabel, items }: MenuViewProps) {
   };
 
   return (
-    <nav className="menu" aria-label={navigationLabel}>
-      <div className="menu__title">
-        <img src="/img/logo-main.png" className="menu__logo" alt="logo" />
-        APILAB
-      </div>
-      <div className="menu__links">
-        {items.map((item) => (
-          <a
-            className={`menu__link${isActiveSection(item.sections, activeSection) ? ' --active' : ''}`}
-            href={'#' + item.path}
-            key={item.path}
-            onClick={() => {
-              if (item.path !== currentSection) debounceActiveSection();
-            }}
-            aria-current={
-              isActiveSection(item.sections, activeSection)
-                ? 'location'
-                : undefined
-            }
+    <header className={`menu-wrapper${isScrolled ? ' --scrolled' : ''}`}>
+      <nav className="menu" aria-label={navigationLabel}>
+        <a className="menu__title" href="#intro">
+          <img src="/img/logo-main.png" className="menu__logo" alt="" />
+          APILAB
+        </a>
+        <div className="menu__links">
+          {items.map((item) => (
+            <a
+              className={`menu__link${isActiveSection(item.sections, activeSection) ? ' --active' : ''}`}
+              href={'#' + item.path}
+              key={item.path}
+              onClick={() => {
+                if (item.path !== currentSection) debounceActiveSection();
+              }}
+              aria-current={
+                isActiveSection(item.sections, activeSection)
+                  ? 'location'
+                  : undefined
+              }
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div className="menu__language" role="group" aria-label="Language">
+          <button
+            className={`menu__language-option${language === 'ru' ? ' --active' : ''}`}
+            type="button"
+            onClick={() => switchLanguage('ru')}
+            aria-pressed={language === 'ru'}
+            aria-label="Русский"
           >
-            {item.label}
-          </a>
-        ))}
-      </div>
-      <div className="menu__language" role="group" aria-label="Language">
-        <button
-          className={`menu__language-option${language === 'ru' ? ' --active' : ''}`}
-          type="button"
-          onClick={() => switchLanguage('ru')}
-          aria-pressed={language === 'ru'}
-          aria-label="Русский"
-        >
-          <span aria-hidden="true">🇷🇺</span> Ru
-        </button>
-        <button
-          className={`menu__language-option${language === 'en' ? ' --active' : ''}`}
-          type="button"
-          onClick={() => switchLanguage('en')}
-          aria-pressed={language === 'en'}
-          aria-label="English"
-        >
-          <span aria-hidden="true">🇬🇧</span> En
-        </button>
-      </div>
-    </nav>
+            RU
+          </button>
+          <button
+            className={`menu__language-option${language === 'en' ? ' --active' : ''}`}
+            type="button"
+            onClick={() => switchLanguage('en')}
+            aria-pressed={language === 'en'}
+            aria-label="English"
+          >
+            EN
+          </button>
+        </div>
+      </nav>
+    </header>
   );
 }
 

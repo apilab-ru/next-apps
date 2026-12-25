@@ -1,27 +1,41 @@
 {
   "sectionTitle": { "ru": "Навыки", "en": "Skills" },
-  "showCoreSkills": { "ru": "Основные навыки", "en": "Core skills" },
-  "showMoreSkills": { "ru": "Больше навыков", "en": "More skills" },
-  "categories": {
-    "frontend": {
-      "ru": "Frontend и управление состоянием",
-      "en": "Frontend & State Management"
+  "groups": [
+    {
+      "title": { "ru": "Frontend", "en": "Frontend" },
+      "primary": {
+        "ru": "TypeScript, React, Angular",
+        "en": "TypeScript, React, Angular"
+      },
+      "secondary": {
+        "ru": "Next.js, RxJS, NgRx, MobX, TanStack Query, Storybook",
+        "en": "Next.js, RxJS, NgRx, MobX, TanStack Query, Storybook"
+      }
     },
-    "architecture": {
-      "ru": "Архитектура и сборка",
-      "en": "Architecture & Build Tools"
+    {
+      "title": { "ru": "Backend", "en": "Backend" },
+      "primary": {
+        "ru": "Node.js, NestJS, PostgreSQL",
+        "en": "Node.js, NestJS, PostgreSQL"
+      },
+      "secondary": {
+        "ru": "PHP, Symfony, MySQL, Prisma, REST, OpenAPI, WebSocket",
+        "en": "PHP, Symfony, MySQL, Prisma, REST, OpenAPI, WebSocket"
+      }
     },
-    "testing": {
-      "ru": "Тестирование и UI-разработка",
-      "en": "Testing & UI Development"
-    },
-    "backend": {
-      "ru": "Backend и инфраструктура",
-      "en": "Backend & Infrastructure"
-    },
-    "realtime": {
-      "ru": "Real-time взаимодействие",
-      "en": "Real-time Communication"
+    {
+      "title": {
+        "ru": "Инфраструктура и тестирование",
+        "en": "Infrastructure and testing"
+      },
+      "primary": {
+        "ru": "Docker, CI/CD, Linux",
+        "en": "Docker, CI/CD, Linux"
+      },
+      "secondary": {
+        "ru": "GitLab CI, Nx, Vite, Sentry, Jest, Playwright, Cypress",
+        "en": "GitLab CI, Nx, Vite, Sentry, Jest, Playwright, Cypress"
+      }
     }
-  }
+  ]
 }

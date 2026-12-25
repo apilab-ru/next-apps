@@ -1,0 +1,22 @@
+{
+  "title": {
+    "ru": "Давайте работать вместе",
+    "en": "Let's work together"
+  },
+  "subtitle": {
+    "ru": "Ищу удалённую роль full-stack или product-разработчика.",
+    "en": "I'm looking for a remote full-stack or product engineer role."
+  },
+  "timezoneSuffix": {
+    "ru": "Работаю в UTC+7.",
+    "en": "I work in UTC+7."
+  },
+  "email": {
+    "ru": "vik.zak.an@gmail.com",
+    "en": "vik.zak.an@gmail.com"
+  },
+  "telegram": {
+    "ru": "Telegram",
+    "en": "Telegram"
+  }
+}

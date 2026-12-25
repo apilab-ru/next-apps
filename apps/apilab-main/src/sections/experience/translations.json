@@ -1,85 +1,62 @@
 {
   "section": {
-    "title": { "ru": "Опыт работы", "en": "Work experience" },
-    "showLess": { "ru": "Скрыть", "en": "Show less" },
-    "showAll": { "ru": "Смотреть весь опыт", "en": "View all experience" },
-    "present": { "ru": "настоящее время", "en": "Present" }
+    "title": { "ru": "Опыт", "en": "Experience" },
+    "showLess": { "ru": "Скрыть ранний опыт", "en": "Hide earlier experience" },
+    "showAll": { "ru": "Показать ранний опыт", "en": "Show earlier experience" },
+    "present": { "ru": "настоящее время", "en": "Present" },
+    "rangeConnector": { "ru": " — ", "en": " to " }
   },
   "items": {
     "tbank": {
-      "company": { "ru": "Т Банк", "en": "T-Bank" },
-      "position": { "ru": "Ведущий разработчик", "en": "Lead Developer" },
+      "company": { "ru": "Т-Банк", "en": "T-Bank" },
+      "position": { "ru": "Senior Frontend Developer", "en": "Senior Frontend Developer" },
       "description": [
         {
-          "ru": "С нуля выстроил frontend-направление в новой команде: заложил техническую основу проектов и настроил CI/CD.",
-          "en": "Built the frontend function from the ground up in a new team, establishing the technical foundation for frontend projects and setting up CI/CD."
+          "ru": "Перенёс сложные бизнес-процессы на внутреннюю платформу, ускорив часть из них **до 5 раз**.",
+          "en": "Moved complex business processes to an internal platform, making some of them **up to 5x faster**."
         },
         {
-          "ru": "Совместно с аналитиками перенёс сложные бизнес-процессы с внешнего ПО на внутреннюю платформу — отдельные процессы ускорились до 5 раз.",
-          "en": "Worked with analysts to migrate complex business processes from external software to an internal platform, making some processes up to 5x faster."
+          "ru": "Разработал декларативный инструмент для сложных форм и бизнес-правил, понятный людям вне разработки.",
+          "en": "Built a declarative tool for complex forms and business rules that people outside development can read."
         },
         {
-          "ru": "Разработал инструмент декларативного описания сложных форм и бизнес-правил, понятный не только разработчикам.",
-          "en": "Developed a tool for declaratively describing complex forms and business rules, making them understandable beyond the development team."
-        },
-        {
-          "ru": "Сформировал инженерные практики внутри новой команды: ревью технических спецификаций, code review, декларативный и реактивный подходы.",
-          "en": "Established engineering practices within the new team, including technical specification reviews, code reviews, and declarative and reactive approaches."
-        },
-        {
-          "ru": "Онбордил разработчиков и менторил стажёров, помогая им погружаться в продукт и технические решения.",
-          "en": "Onboarded developers and mentored interns, helping them understand the product and technical solutions."
+          "ru": "Заложил техническую основу и CI/CD для новой команды, менторил разработчиков и стажёров.",
+          "en": "Set up the technical foundation and CI/CD for a new team, and mentored developers and interns."
         }
       ]
     },
     "skillbox": {
-      "company": { "ru": "SkillBox", "en": "SkillBox" },
-      "position": { "ru": "Ведущий разработчик", "en": "Lead Developer" },
+      "company": { "ru": "Skillbox", "en": "Skillbox" },
+      "position": { "ru": "Senior Frontend Developer", "en": "Senior Frontend Developer" },
       "description": [
         {
-          "ru": "Участвовал в адаптации B2C-платформы под B2B и запуске продукта для вузов.",
-          "en": "Contributed to adapting a B2C platform for B2B and launching the product for universities."
+          "ru": "Помог адаптировать B2C-платформу обучения под B2B и запустить её для университетов.",
+          "en": "Helped adapt a B2C learning platform for B2B and launch it for universities."
         },
         {
-          "ru": "Работал над архитектурой и реализацией white-label подхода для кастомизации тем, изображений и иконок под разные организации.",
-          "en": "Worked on the architecture and implementation of a white-label approach for customizing themes, images, and icons for different organizations."
-        },
-        {
-          "ru": "Участвовал в разработке новой административной панели с учётом сложных бизнес-правил и переиспользования существующих решений.",
-          "en": "Contributed to the development of a new administration panel supporting complex business rules while reusing existing solutions."
-        },
-        {
-          "ru": "Развивал UI-инфраструктуру платформы: разработал переиспользуемые компоненты, переработал структуру Storybook и внедрил Markdown-документацию.",
-          "en": "Improved the platform's UI infrastructure by developing reusable components, restructuring Storybook, and introducing Markdown-based documentation."
+          "ru": "Работал над white-label архитектурой: темы, изображения и иконки для каждой организации.",
+          "en": "Worked on the white-label architecture: themes, images and icons for each organization."
         }
       ]
     },
     "skyeng": {
       "company": { "ru": "Skyeng", "en": "Skyeng" },
       "position": {
-        "ru": "Senior/Lead Developer",
-        "en": "Senior/Lead Developer"
+        "ru": "Senior Frontend Developer, Tech Lead",
+        "en": "Senior Frontend Developer, Tech Lead"
       },
       "description": [
         {
-          "ru": "Лидировал команду из 8 разработчиков основного направления школы: за год запустили 3 новых продукта — короткие разговорные занятия, гибридные AI-уроки и массовые уроки.",
-          "en": "Led a team of 8 developers in the school's core business area, launching 3 new products within a year: short conversation sessions, hybrid AI-powered lessons, and large-group classes."
+          "ru": "Руководил командой из **8 разработчиков** и запустил 3 новых продукта за год.",
+          "en": "Led **8 developers** and launched 3 new products within a year."
         },
         {
-          "ru": "Запускал продуктовые эксперименты через A/B-тесты: AI-помощник преподавателя, AR-маски и UI-улучшения; успешные решения повышали конверсию и становились частью продукта.",
-          "en": "Ran product experiments through A/B testing, including an AI teaching assistant, AR masks, and UI improvements; successful experiments increased conversion and became part of the product."
+          "ru": "Перевёл монорепозиторий из **100 приложений и 1 000+ библиотек** на Angular 14, координируя 12 команд.",
+          "en": "Moved a monorepo of **100 apps and 1,000+ libraries** to Angular 14, coordinating 12 teams."
         },
         {
-          "ru": "Мигрировал Angular-монорепозиторий с v13 на v14: 100 приложений и 1000+ библиотек, устранил технические проблемы и координировал переход 12 команд.",
-          "en": "Migrated a large Angular monorepo from v13 to v14, covering 100 applications and 1,000+ libraries, resolving technical issues and coordinating the transition across 12 teams."
-        },
-        {
-          "ru": "Развивал архитектуру платформы под новые форматы уроков, включая кроссплатформенные субтитры с поддержкой Web, iOS и Android.",
-          "en": "Evolved the platform architecture to support new lesson formats, including cross-platform subtitles for Web, iOS, and Android."
-        },
-        {
-          "ru": "Развивал инженерные практики команды: проводил технические собеседования, менторил разработчиков и выступал на внутренних митапах.",
-          "en": "Developed the team's engineering practices through technical interviews, developer mentoring, and presentations at internal meetups."
+          "ru": "Создал сервис на PHP/Symfony для подбора промо-баннеров по предпочтениям и весам учеников.",
+          "en": "Built a PHP/Symfony service that picks promo banners by student preferences and weights."
         }
       ]
     },
@@ -112,25 +89,21 @@
     "intrum": {
       "company": { "ru": "Intrum CRM", "en": "Intrum CRM" },
       "position": {
-        "ru": "Fullstack Web Developer",
-        "en": "Full-stack Web Developer"
+        "ru": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
       },
       "description": [
         {
-          "ru": "Переработал архитектуру существующей CRM: разделил представление, бизнес-логику и контроллеры и последовательно рефакторил legacy-код.",
-          "en": "Refactored the existing CRM architecture by separating presentation, business logic, and controllers, while progressively improving the legacy codebase."
+          "ru": "Оптимизировал сложный поиск на MySQL по **10M+ записей**.",
+          "en": "Optimized complex MySQL search across **10M+ records**."
         },
         {
-          "ru": "Разработал и оптимизировал сложный поиск по базе с 10+ млн записей, используя декомпозицию запросов, временные таблицы и другие оптимизации.",
-          "en": "Developed and optimized complex search across a database with 10M+ records using query decomposition, temporary tables, and other performance optimizations."
+          "ru": "Разработал сервис SMS и email-рассылок с несколькими провайдерами, планировщиком и дашбордами аналитики.",
+          "en": "Built an SMS and email service with several providers, scheduling and analytics dashboards."
         },
         {
-          "ru": "Разработал интеграцию CRM-чата с несколькими мессенджерами и социальными сетями, включая Telegram, WhatsApp, Viber, VK и Facebook.",
-          "en": "Developed CRM chat integrations with multiple messaging and social platforms, including Telegram, WhatsApp, Viber, VK, and Facebook."
-        },
-        {
-          "ru": "Разрабатывал внутренние приложения CRM, включая сервис SMS/email-рассылок с несколькими провайдерами и дашбордами статистики.",
-          "en": "Developed internal CRM applications, including an SMS/email messaging service with multiple provider integrations and analytics dashboards."
+          "ru": "Подключил чат CRM к Telegram, WhatsApp, Viber, VK и Facebook.",
+          "en": "Connected CRM chat to Telegram, WhatsApp, Viber, VK and Facebook."
         }
       ]
     },

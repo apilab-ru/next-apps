@@ -11,6 +11,272 @@
     "showAll": {
       "ru": "Смотреть все проекты",
       "en": "View all projects"
+    },
+    "openProject": {
+      "ru": "Открыть проект",
+      "en": "Open project"
+    },
+    "openDemo": {
+      "ru": "Открыть демо",
+      "en": "Open demo"
+    },
+    "details": {
+      "ru": "Подробнее",
+      "en": "Details"
+    },
+    "sourceCode": {
+      "ru": "Исходный код",
+      "en": "Source code"
+    },
+    "howItFits": {
+      "ru": "Как устроен проект",
+      "en": "How it fits together"
+    }
+  },
+  "featured": {
+    "filecab": {
+      "title": {
+        "ru": "Filecab",
+        "en": "Filecab"
+      },
+      "description": {
+        "ru": "Расширение для Chrome и сайт для учёта аниме, фильмов и сериалов. Распознаёт тайтл на странице, которую вы смотрите, работает офлайн и синхронизируется между устройствами.",
+        "en": "A Chrome extension and website for tracking anime, films and TV. It recognises the title on the page you're watching, works offline and syncs between devices."
+      },
+      "imageAlt": {
+        "ru": "Окно Filecab поверх страницы аниме: расширение нашло тот же тайтл, отметило как просмотренный и поставило оценку 10 из 10",
+        "en": "Filecab window over a Frieren page: the extension has found the same title, marked as watched and rated 10 out of 10"
+      },
+      "stack": [
+        {
+          "label": {
+            "ru": "Frontend",
+            "en": "Frontend"
+          },
+          "value": {
+            "ru": "React, RxDB для офлайн-библиотеки",
+            "en": "React, RxDB for the offline library"
+          }
+        },
+        {
+          "label": {
+            "ru": "API",
+            "en": "API"
+          },
+          "value": {
+            "ru": "NestJS, Prisma, вход через Google",
+            "en": "NestJS, Prisma, Google login"
+          }
+        },
+        {
+          "label": {
+            "ru": "База данных",
+            "en": "Database"
+          },
+          "value": {
+            "ru": "PostgreSQL",
+            "en": "PostgreSQL"
+          }
+        }
+      ]
+    },
+    "bsab": {
+      "title": {
+        "ru": "Bsab Maps",
+        "en": "Bsab Maps"
+      },
+      "description": {
+        "ru": "Каталог с поиском по 100 000+ картам Beat Saber. Бэкенд регулярно собирает карты из BeatSaver и добавляет рейтинговые данные из BeatLeader.",
+        "en": "A searchable catalogue of 100,000+ Beat Saber maps. The backend regularly collects maps from BeatSaver and adds ranked data from BeatLeader."
+      },
+      "stack": {
+        "ru": "React, NestJS, TypeScript, PostgreSQL",
+        "en": "React, NestJS, TypeScript, PostgreSQL"
+      }
+    },
+    "crmLang": {
+      "title": {
+        "ru": "Language School CRM",
+        "en": "Language School CRM"
+      },
+      "description": {
+        "ru": "Единая система для языковой школы: лиды, расписание, посещаемость и статистика с правами доступа для пяти ролей пользователей.",
+        "en": "One system for a whole school: leads, schedules, attendance and statistics, with access rules for five user roles."
+      },
+      "stack": {
+        "ru": "Angular, PHP, Symfony, PostgreSQL",
+        "en": "Angular, PHP, Symfony, PostgreSQL"
+      }
+    }
+  },
+  "modal": {
+    "filecab": {
+      "title": {
+        "ru": "Filecab",
+        "en": "Filecab"
+      },
+      "stack": {
+        "ru": "React, NestJS, TypeScript, PostgreSQL, Prisma, RxDB",
+        "en": "React, NestJS, TypeScript, PostgreSQL, Prisma, RxDB"
+      },
+      "description": {
+        "ru": "Список аниме, фильмов и сериалов. Расширение для Chrome узнаёт тайтл на открытой странице: его можно сохранить, оценить и отметить серию, не уходя со вкладки. На сайте та же библиотека доступна с любого устройства.",
+        "en": "A watchlist for anime, films and TV. The Chrome extension recognises the title on the page you're watching, so you can save it, rate it and track episodes without leaving the tab. The website shows the same library on any device."
+      },
+      "built": [
+        {
+          "title": {
+            "ru": "Работает офлайн.",
+            "en": "Works offline."
+          },
+          "text": {
+            "ru": "Расширение хранит библиотеку в браузере, аккаунт не нужен. Вход через Google включает синхронизацию.",
+            "en": "The extension keeps the library in the browser and needs no account. Signing in with Google turns on sync."
+          }
+        },
+        {
+          "title": {
+            "ru": "Синхронизация не теряет правки.",
+            "en": "Sync that doesn't lose edits."
+          },
+          "text": {
+            "ru": "Если тайтл изменили на двух устройствах, сервер замечает конфликт, а отклонённая правка сохраняется, и её можно применить снова.",
+            "en": "If two devices change the same title, the server detects the conflict, and the rejected edit is kept so you can apply it again."
+          }
+        },
+        {
+          "title": {
+            "ru": "Одна кодовая база.",
+            "en": "One codebase."
+          },
+          "text": {
+            "ru": "Сайт и расширение используют общие экраны и логику в одном монорепозитории. Тесты проверяют API на настоящей PostgreSQL, а интерфейс в настоящем браузере.",
+            "en": "The website and the extension share screens and logic in one monorepo. Tests cover the API with a real PostgreSQL database and the interface in a real browser."
+          }
+        }
+      ],
+      "captions": [
+        {
+          "ru": "Расширение находит тайтл по открытой странице.",
+          "en": "The extension finds the title from the open page."
+        },
+        {
+          "ru": "Библиотека со статусами, оценками и прогрессом по сериям.",
+          "en": "The library with statuses, ratings and episode progress."
+        }
+      ]
+    },
+    "bsab": {
+      "title": {
+        "ru": "Bsab Maps",
+        "en": "Bsab Maps"
+      },
+      "stack": {
+        "ru": "React, NestJS, TypeScript, PostgreSQL",
+        "en": "React, NestJS, TypeScript, PostgreSQL"
+      },
+      "description": {
+        "ru": "Каталог из 100 000+ пользовательских карт для VR-игры Beat Saber. Карты можно отобрать по жанру, сложности, темпу и рейтингу, посмотреть в 3D и установить в игру.",
+        "en": "A catalogue of 100,000+ custom maps for the VR game Beat Saber. Players filter by genre, difficulty, tempo and score, preview a map in 3D and install it in the game."
+      },
+      "built": [
+        {
+          "title": {
+            "ru": "Всегда свежие данные.",
+            "en": "Always up to date."
+          },
+          "text": {
+            "ru": "Сервис на NestJS каждые 15 минут проверяет новые карты в BeatSaver и добавляет рейтинговые данные BeatLeader.",
+            "en": "A NestJS service checks BeatSaver for new maps every 15 minutes and adds ranked data from BeatLeader."
+          }
+        },
+        {
+          "title": {
+            "ru": "Быстрый поиск.",
+            "en": "Fast search."
+          },
+          "text": {
+            "ru": "Индексы PostgreSQL покрывают текст и теги, поиск не учитывает регистр и диакритику. Сначала появляется список, а общее число карт загружается отдельно и кешируется.",
+            "en": "PostgreSQL indexes cover text and tags, and search ignores case and accents. The list appears first, and the total count loads separately and is cached."
+          }
+        },
+        {
+          "title": {
+            "ru": "Связь с игрой.",
+            "en": "Works with the game."
+          },
+          "text": {
+            "ru": "Приложение-компаньон на компьютере игрока управляет установленными картами и плейлистами.",
+            "en": "A companion app on the player's PC manages installed maps and playlists."
+          }
+        }
+      ],
+      "captions": [
+        {
+          "ru": "Теги можно включать и исключать, фильтры сохраняются в ссылке.",
+          "en": "Tags can be included or excluded, and filters stay in the link."
+        },
+        {
+          "ru": "Просмотр карты в 3D (ArcViewer) перед установкой.",
+          "en": "A 3D preview (ArcViewer) before installing the map."
+        }
+      ]
+    },
+    "crm-lang": {
+      "title": {
+        "ru": "Language School CRM",
+        "en": "Language School CRM"
+      },
+      "stack": {
+        "ru": "Angular, PHP, Symfony, PostgreSQL",
+        "en": "Angular, PHP, Symfony, PostgreSQL"
+      },
+      "description": {
+        "ru": "CRM, которую я сделал для реальной языковой школы в 2018 году: заявки, группы, расписание, посещаемость и оплаты в одном месте. В публичной копии данные сгенерированы. В 2026 году я заново написал бэкенд.",
+        "en": "A CRM I built for a real language school in 2018: enquiries, groups, schedule, attendance and payments in one place. This public copy uses generated data. In 2026 I rebuilt its backend. The interface is in Russian."
+      },
+      "built": [
+        {
+          "title": {
+            "ru": "Новый бэкенд, прежние экраны.",
+            "en": "New backend, same screens."
+          },
+          "text": {
+            "ru": "Старый серверный код не сохранился, поэтому я восстановил требования по клиенту и данным, написал спецификацию и сделал новый API на Symfony. Данные перенесены из MySQL в PostgreSQL.",
+            "en": "The old server code was gone, so I recovered the requirements from the client and the data, wrote a specification and built a new Symfony API. The data moved from MySQL to PostgreSQL."
+          }
+        },
+        {
+          "title": {
+            "ru": "Права проверяет сервер.",
+            "en": "Access checked on the server."
+          },
+          "text": {
+            "ru": "Пять ролей (администратор, менеджер, педагог, ученик и корпоративный клиент) видят только свои данные.",
+            "en": "Five roles (administrator, manager, teacher, student and corporate client) each see only their own data."
+          }
+        },
+        {
+          "title": {
+            "ru": "Надёжные списания.",
+            "en": "Safe billing."
+          },
+          "text": {
+            "ru": "За отмеченный урок деньги списываются один раз, даже если форму сохранить повторно. Больше 200 автотестов проверяют списания, балансы и доступ.",
+            "en": "Marking a lesson charges the student once, even if the form is saved again. More than 200 automated tests cover billing, balances and access."
+          }
+        }
+      ],
+      "captions": [
+        {
+          "ru": "Заявки по месяцам и статусам.",
+          "en": "Enquiries by month and status."
+        },
+        {
+          "ru": "Неделя педагога по всем группам.",
+          "en": "A teacher's week across all groups."
+        }
+      ]
     }
   },
   "projects": {

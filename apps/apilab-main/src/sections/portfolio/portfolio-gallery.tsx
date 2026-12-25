@@ -9,7 +9,6 @@ import {
   type ReactNode,
 } from 'react';
 import ProjectModal from './project-modal/project-modal';
-import { useExpandedState } from '@/hooks/use-expanded-state';
 
 const PROJECT_QUERY_PARAM = 'project';
 const PROJECT_MODAL_HISTORY_KEY = 'portfolioProjectModal';
@@ -23,24 +22,17 @@ export function useOpenProject() {
 }
 
 interface PortfolioGalleryProps {
-  preview: ReactNode;
-  extra: ReactNode;
+  children: ReactNode;
   /** Server-rendered modal body for each project, keyed by project id. */
   projectDetails: Record<string, ReactNode>;
-  showAllLabel: string;
-  showLessLabel: string;
   closeLabel: string;
 }
 
 export function PortfolioGallery({
-  preview,
-  extra,
+  children,
   projectDetails,
-  showAllLabel,
-  showLessLabel,
   closeLabel,
 }: PortfolioGalleryProps) {
-  const [isExpanded, toggleExpanded] = useExpandedState('projects');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null,
   );
@@ -107,28 +99,7 @@ export function PortfolioGallery({
 
   return (
     <OpenProjectContext.Provider value={openProject}>
-      <div className="portfolio__grid">{preview}</div>
-
-      <div
-        id="extra-projects"
-        className={`portfolio__extra${isExpanded ? ' --expanded' : ''}`}
-        aria-hidden={!isExpanded}
-        inert={!isExpanded}
-      >
-        <div className="portfolio__extra-content">
-          <div className="portfolio__grid">{extra}</div>
-        </div>
-      </div>
-
-      <button
-        className="button portfolio__control"
-        type="button"
-        aria-expanded={isExpanded}
-        aria-controls="extra-projects"
-        onClick={toggleExpanded}
-      >
-        {isExpanded ? showLessLabel : showAllLabel}
-      </button>
+      {children}
       <ProjectModal
         content={selectedProjectId ? projectDetails[selectedProjectId] : null}
         closeLabel={closeLabel}

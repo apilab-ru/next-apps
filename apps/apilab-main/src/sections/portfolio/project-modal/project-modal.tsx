@@ -12,14 +12,27 @@ interface ProjectModalProps {
 
 export function ProjectModal({ content, closeLabel, onClose }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
   const isOpen = content != null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (isOpen && !dialog.open) dialog.showModal();
-    if (!isOpen && dialog.open) dialog.close();
+    if (isOpen && !wasOpenRef.current) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      if (!dialog.open) dialog.showModal();
+    } else if (!isOpen && wasOpenRef.current) {
+      if (dialog.open) dialog.close();
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    }
+
+    wasOpenRef.current = isOpen;
   }, [isOpen]);
 
   useEffect(() => {

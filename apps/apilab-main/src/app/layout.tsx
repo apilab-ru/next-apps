@@ -4,8 +4,9 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 import { ExpandedStateProvider } from '@/hooks/use-expanded-state';
 
 export const metadata = {
-  title: 'Виктор Захаров - Lead FrontendEnd developer',
-  description: 'Портфолио Web Разработчика',
+  title: 'Виктор Захаров — Full-Stack Engineer',
+  description:
+    'Создаю продукты от базы данных и API до интерфейса и деплоя: TypeScript, React, Angular, NestJS.',
 };
 
 export default function RootLayout({

@@ -1,349 +1,44 @@
 .skills {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 96px 32px 0;
+  box-sizing: border-box;
   color: var(--color-text-primary);
-  max-width: 1280px;
-  margin: 40px auto 0;
-
-  @media (max-width: 1328px) {
-    margin-right: 24px;
-    margin-left: 24px;
-  }
 
   @media (max-width: 640px) {
-    margin: 48px 24px 0;
+    padding: 56px 20px 0;
   }
 
-  &__item {
-    width: 80px;
-    text-align: center;
-    transition: 0.5s;
-
-    @media (max-width: 640px) {
-      width: auto;
-      min-width: 0;
-    }
-
-    &:hover {
-      transform: scale(1.2);
-
-      @media (max-width: 640px) {
-        transform: none;
-      }
-    }
-  }
-
-  &__control {
-    display: block;
-    width: fit-content;
-    margin: 16px auto;
-
-    @media (max-width: 640px) {
-      margin: 24px auto 0;
-    }
-  }
-
-  &__icon {
-    width: 45px;
-    height: 45px;
-    transition: 0.3s;
-
-    @media (max-width: 640px) {
-      width: 38px;
-      height: 38px;
-    }
-
-    &.--angular {
-      color: #dd0031;
-    }
-
-    &.--react {
-      color: #61dafb;
-    }
-
-    &.--nextdotjs {
-      color: var(--color-bg);
-      background: var(--color-text-primary);
-      border-radius: 100%;
-      padding: 2px;
-      width: 41px;
-      height: 41px;
-
-      @media (max-width: 640px) {
-        width: 35px;
-        height: 35px;
-      }
-
-      .skills__item:hover & {
-        @media (min-width: 1280px) {
-          background: var(--color-primary);
-          color: var(--color-bg);
-        }
-      }
-    }
-
-    &.--typescript {
-      color: #3178c6;
-    }
-
-    &.--javascript {
-      color: #f7df1e;
-    }
-
-    &.--html5 {
-      color: #e34f26;
-    }
-
-    &.--css {
-      color: #1572b6;
-    }
-
-    &.--nodejs {
-      color: #5fa04e;
-    }
-
-    &.--docker {
-      color: #2496ed;
-    }
-
-    &.--git {
-      color: #f05032;
-    }
-
-
-    &.--jest {
-      color: #c21325;
-    }
-
-    &.--ngrx {
-      color: #ba2bd2;
-    }
-
-
-    // Brand navy/black is nearly invisible on the dark background
-    // (contrast < 1.6:1), so these use the text colour like Next.js does.
-    &.--nx,
-    &.--sentry,
-    &.--symfony,
-    &.--webrtc {
-      color: var(--color-text-primary);
-    }
-
-
-    &.--reactivex {
-      color: #b7178c;
-    }
-
-    &.--webpack {
-      color: #8dd6f9;
-    }
-
-    &.--mobx {
-      color: #ff9955;
-    }
-
-    &.--tanstackquery {
-      color: #ff4154;
-    }
-
-    &.--vite {
-      color: #9135ff;
-    }
-
-    &.--playwright {
-      color: #2ead33;
-    }
-
-    &.--cypress {
-      color: #69d3a7;
-    }
-
-    &.--storybook {
-      color: #ff4785;
-    }
-
-    &.--nestjs {
-      color: #e0234e;
-    }
-
-    &.--php {
-      color: #777bb4;
-    }
-
-    &.--postgresql {
-      color: #4169e1;
-    }
-
-    &.--gitlab {
-      color: #fc6d26;
-    }
-
-    // Firebase amber (brand palette), as in the mockup.
-    &.--firebase {
-      color: #ffca28;
-    }
-
-    // Concepts without an official logo (Lucide outline icons).
-    &.--microfrontends,
-    &.--ssr-ssg,
-    &.--websocket,
-    &.--long-polling {
-      color: var(--color-text-secondary);
-    }
-
-    &--small {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-
-      @media (max-width: 640px) {
-        width: 26px;
-        height: 26px;
-      }
-    }
-
-    .skills__item:hover & {
-      @media (min-width: 1280px) {
-        color: var(--color-primary);
-      }
-    }
-
-    // Colour changes together with the row scale (same breakpoint).
-    .skills__list-item:hover & {
-      @media (min-width: 641px) {
-        color: var(--color-primary);
-      }
-    }
-  }
-
-  &__row {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin: 18px;
-
-    @media (max-width: 640px) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 12px;
-      margin: 28px 0 20px;
-    }
-  }
-
-  &__title {
-    @media (max-width: 640px) {
-      margin-top: 6px;
-      overflow-wrap: anywhere;
-      color: var(--color-text-secondary);
-      font-size: 12px;
-      line-height: 1.35;
-    }
-  }
-
-  &__second {
+  &__grid {
     display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      grid-template-rows 0.5s ease,
-      opacity 0.35s ease,
-      visibility 0s linear 0.5s;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
 
-    &.--opened {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      visibility: visible;
-      transition:
-        grid-template-rows 0.5s ease,
-        opacity 0.4s ease 0.08s,
-        visibility 0s;
+    @media (max-width: 840px) {
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
   }
 
-  &__second-content {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  &__categories {
-    display: flex;
-    flex-direction: column;
-    gap: 44px;
-    // Same centred column as the core row above, as in the mockup.
-    max-width: 720px;
-    margin: 48px auto 40px;
-
-    @media (max-width: 640px) {
-      gap: 36px;
-      margin: 40px 0 32px;
-    }
-  }
-
-  &__category-title {
-    margin: 0 0 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--color-border-hover);
-    color: var(--color-text-primary);
+  &__group-title {
+    margin: 0 0 8px;
     font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-
-    @media (max-width: 640px) {
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      font-size: 15px;
-    }
+    font-weight: 800;
+    color: var(--color-text-primary);
   }
 
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px 40px;
+  &__group-primary {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #ffffff;
+  }
+
+  &__group-secondary {
     margin: 0;
-    padding: 0 0 0 12px;
-    list-style: none;
-
-    @media (max-width: 640px) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 8px;
-      padding: 0;
-    }
-  }
-
-  // Same look and hover as the core items, just smaller.
-  &__list-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    min-width: 56px;
     font-size: 15px;
-    line-height: 1.3;
-    text-align: center;
-    transition: 0.5s;
-
-    @media (max-width: 640px) {
-      gap: 6px;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      font-size: 12px;
-    }
-
-    &:hover {
-      transform: scale(1.2);
-
-      @media (max-width: 640px) {
-        transform: none;
-      }
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills__item,
-  .skills__list-item,
-  .skills__icon,
-  .skills__second {
-    transition: none;
+    line-height: 1.55;
+    color: var(--color-text-subtle);
   }
 }

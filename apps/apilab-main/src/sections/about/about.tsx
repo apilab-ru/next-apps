@@ -1,5 +1,4 @@
 import './about.scss';
-import AboutStat from './about-stat/about-stat';
 import { getTranslator, type Language } from '@/i18n/i18n';
 import translations from './translations.json';
 
@@ -8,16 +7,12 @@ export function About({ language }: { language: Language }) {
 
   return (
     <section className="about" id="about" data-scroll-section>
-      <h2 className="section-title">{t('sectionTitle')}</h2>
-      <div className="about__container">
-        <p className="about__text">
-          {t('specialization')}{' '}
-          <br />
-          <br />
-          {t('approach')}
-        </p>
-
-        <AboutStat language={language} />
+      <div className="about__grid">
+        <h2 className="section-title about__title">{t('sectionTitle')}</h2>
+        <div className="about__content">
+          <p className="about__text">{t('paragraph1')}</p>
+          <p className="about__text">{t('paragraph2')}</p>
+        </div>
       </div>
     </section>
   );

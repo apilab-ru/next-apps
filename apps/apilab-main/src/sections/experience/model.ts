@@ -50,7 +50,11 @@ const EXP: ExpItem[] = [
   },
 ];
 
-const PREVIEW_ITEMS_COUNT = 3;
+const PREVIEW_IDS = new Set(['tbank', 'skillbox', 'skyeng', 'intrum']);
 
-export const PREVIEW_EXPERIENCE = EXP.slice(0, PREVIEW_ITEMS_COUNT);
-export const EXTRA_EXPERIENCE = EXP.slice(PREVIEW_ITEMS_COUNT);
+export const PREVIEW_EXPERIENCE = EXP.filter((item) =>
+  PREVIEW_IDS.has(item.id),
+);
+export const EXTRA_EXPERIENCE = EXP.filter(
+  (item) => !PREVIEW_IDS.has(item.id),
+);

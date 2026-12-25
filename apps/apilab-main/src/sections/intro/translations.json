@@ -1,8 +1,42 @@
 {
   "greeting": { "ru": "Привет! Я Виктор", "en": "Hi! I'm Viktor" },
-  "jobTitle": { "ru": "Frontend разработчик", "en": "Frontend Developer" },
+  "jobTitleLine1": { "ru": "Full-Stack", "en": "Full-Stack" },
+  "jobTitleLine2": { "ru": "разработчик", "en": "Engineer" },
   "description": {
-    "ru": "Создаю быстрые, доступные и удобные веб-приложения с продуманным пользовательским опытом.",
-    "en": "I build fast, accessible, and user-friendly web applications with thoughtfully designed user experiences."
-  }
+    "ru": "Создаю продукты от базы данных и API до интерфейса и деплоя на TypeScript, React, Angular и NestJS.",
+    "en": "I build products end to end with TypeScript, React, Angular and NestJS, from database and API to interface and deployment."
+  },
+  "viewProjects": { "ru": "Смотреть проекты", "en": "View projects" },
+  "downloadCv": { "ru": "Скачать резюме", "en": "Download CV" },
+  "timezone": { "ru": "Удалённо, UTC+7", "en": "Remote, UTC+7" },
+  "stats": [
+    {
+      "value": { "ru": "10M+", "en": "10M+" },
+      "label": {
+        "ru": "записей в поиске, который я оптимизировал",
+        "en": "records behind the search I optimized"
+      }
+    },
+    {
+      "value": { "ru": "До 5x", "en": "Up to 5x" },
+      "label": {
+        "ru": "ускорение процессов в Т-Банке",
+        "en": "faster processes at T-Bank"
+      }
+    },
+    {
+      "value": { "ru": "3 продукта", "en": "3 products" },
+      "label": {
+        "ru": "запущено за год в Skyeng",
+        "en": "launched in one year at Skyeng"
+      }
+    },
+    {
+      "value": { "ru": "8 разработчиков", "en": "8 developers" },
+      "label": {
+        "ru": "в команде, которой я руководил",
+        "en": "in the team I led"
+      }
+    }
+  ]
 }

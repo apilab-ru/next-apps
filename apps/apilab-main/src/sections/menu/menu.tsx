@@ -5,9 +5,9 @@ import translations from './translations.json';
 
 const items = [
   { labelKey: 'about', path: 'intro', sections: ['intro', 'about'] },
-  { labelKey: 'skills', path: 'skills', sections: ['skills'] },
-  { labelKey: 'experience', path: 'experience', sections: ['experience'] },
   { labelKey: 'projects', path: 'projects', sections: ['projects'] },
+  { labelKey: 'experience', path: 'experience', sections: ['experience'] },
+  { labelKey: 'skills', path: 'skills', sections: ['skills'] },
 ];
 
 export function Menu({ language }: { language: Language }) {

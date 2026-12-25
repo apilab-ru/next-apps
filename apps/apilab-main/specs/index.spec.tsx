@@ -34,6 +34,9 @@ describe('Page', () => {
     expect(
       screen.getByRole('heading', { level: 3, name: 'Привет! Я Виктор' }),
     ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Проекты' }),
+    ).toBeTruthy();
   });
 
   it('should render the English page', () => {
@@ -41,52 +44,78 @@ describe('Page', () => {
     expect(
       screen.getByRole('heading', { level: 3, name: "Hi! I'm Viktor" }),
     ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Projects' }),
+    ).toBeTruthy();
   });
 
-  it('should render core skills and categorized additional skills', () => {
+  it('should render the three skill groups', () => {
     render(<EnglishPage />);
     const skills = document.getElementById('skills');
     if (!skills) throw new Error('No skills section');
 
-    const core = Array.from(
-      skills.querySelectorAll('.skills__row > .skills__item'),
-      (item) => item.textContent,
-    );
-    expect(core).toEqual([
-      'TypeScript', 'JavaScript', 'Angular', 'React', 'Next.js', 'RxJS',
-    ]);
-
-    const categories = Array.from(
-      skills.querySelectorAll('.skills__category-title'),
+    const titles = Array.from(
+      skills.querySelectorAll('.skills__group-title'),
       (title) => title.textContent,
     );
-    expect(categories).toEqual([
-      'Frontend & State Management',
-      'Architecture & Build Tools',
-      'Testing & UI Development',
-      'Backend & Infrastructure',
-      'Real-time Communication',
+    expect(titles).toEqual([
+      'Frontend',
+      'Backend',
+      'Infrastructure and testing',
     ]);
-
-    // Every listed skill has an icon, and removed skills are gone.
-    const items = skills.querySelectorAll('.skills__list-item');
-    expect(items).toHaveLength(27);
-    items.forEach((item) => expect(item.querySelector('svg')).toBeTruthy());
-    expect(skills.textContent).not.toMatch(/npm|ESLint|Prettier/);
   });
 
-  it('should keep expanded sections after switching language', () => {
-    const { rerender } = render(<Page />);
-    const sections = ['other-skills', 'extra-experience', 'extra-projects'];
+  it('should render featured projects and architecture flow', () => {
+    render(<EnglishPage />);
+    const projects = document.getElementById('projects');
+    if (!projects) throw new Error('No projects section');
 
-    sections.forEach((id) => fireEvent.click(toggle(id)));
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Filecab' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Bsab Maps' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Language School CRM' }),
+    ).toBeTruthy();
+  });
+
+  it('should open project modal when clicking Details', () => {
+    if (!HTMLDialogElement.prototype.showModal) {
+      HTMLDialogElement.prototype.showModal = function () {
+        this.setAttribute('open', '');
+      };
+    }
+    if (!HTMLDialogElement.prototype.close) {
+      HTMLDialogElement.prototype.close = function () {
+        this.removeAttribute('open');
+      };
+    }
+
+    render(<EnglishPage />);
+    const detailsButtons = screen.getAllByRole('button', { name: 'Details' });
+    fireEvent.click(detailsButtons[0]);
+
+    expect(window.location.search).toContain('project=filecab');
+    expect(
+      screen.getByRole('heading', { level: 3, name: "How it's built" }),
+    ).toBeTruthy();
+  });
+
+  it('should keep expanded experience after switching language', () => {
+    const { rerender } = render(<Page />);
+
+    fireEvent.click(toggle('extra-experience'));
 
     // Swapping the page under the same layout, like client-side navigation.
     rerender(withLayout(<EnglishPage />));
 
-    expect(screen.getByRole('heading', { level: 3, name: "Hi! I'm Viktor" })).toBeTruthy();
-    sections.forEach((id) =>
-      expect(toggle(id).getAttribute('aria-expanded')).toBe('true'),
+    expect(
+      screen.getByRole('heading', { level: 3, name: "Hi! I'm Viktor" }),
+    ).toBeTruthy();
+    expect(toggle('extra-experience').getAttribute('aria-expanded')).toBe(
+      'true',
     );
   });
 });

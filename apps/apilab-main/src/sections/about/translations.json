@@ -1,11 +1,11 @@
 {
   "sectionTitle": { "ru": "Обо мне", "en": "About me" },
-  "specialization": {
-    "ru": "Frontend-разработчик с 12+ годами опыта. Специализируюсь на создании масштабируемых веб-приложений с использованием Angular и современных технологий.",
-    "en": "Frontend developer with 12+ years of experience, specializing in scalable web applications built with Angular and modern technologies."
+  "paragraph1": {
+    "ru": "Я начинал как full-stack разработчик на PHP и MySQL, затем перешёл во frontend и руководил командами на крупных Angular-платформах.",
+    "en": "I started as a full-stack developer with PHP and MySQL, then moved to frontend and led teams on large Angular platforms."
   },
-  "approach": {
-    "ru": "Люблю писать чистый код, уделяю внимание деталям и постоянно изучаю новое. Сейчас активно развиваюсь в экосистеме React.",
-    "en": "I enjoy writing clean code, pay close attention to detail, and continuously learn. I am currently expanding my expertise in the React ecosystem."
+  "paragraph2": {
+    "ru": "Сейчас я снова в full-stack разработке: проектирую, разрабатываю и поддерживаю собственные продукты на React, NestJS и PostgreSQL. Мне нравится вести фичу целиком — от бизнес-задачи до продакшена.",
+    "en": "Now I'm back to full stack. I design, build and run my own products with React, NestJS and PostgreSQL. I like owning a feature from the business problem to production."
   }
 }

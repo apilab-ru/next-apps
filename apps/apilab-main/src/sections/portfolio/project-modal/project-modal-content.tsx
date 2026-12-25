@@ -1,134 +1,110 @@
 import Image from 'next/image';
-import { formatDate } from '@/helpers/formatDate';
 import { getTranslator, type Language } from '@/i18n/i18n';
-import type { PortfolioProject } from '../model';
 import translations from './translations.json';
 import projectTranslations from '../translations.json';
 
+export interface ModalProjectSpec {
+  id: 'filecab' | 'bsab' | 'crm-lang';
+  href: string;
+  githubHref: string;
+  storeHref?: string;
+  useDemoLabel?: boolean;
+  images: string[];
+}
+
 interface ProjectModalContentProps {
-  project: PortfolioProject;
+  project: ModalProjectSpec;
   language: Language;
 }
 
-function ExternalLinkIcon() {
-  return (
-    <svg className="project-modal__external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d="M14 4h6v6M20 4 10 14M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" />
-    </svg>
-  );
-}
-
-/** Modal body for one project, rendered on the server for each project. */
 export function ProjectModalContent({
   project,
   language,
 }: ProjectModalContentProps) {
   const { t } = getTranslator(translations, language);
-  const { t: tProject, has: hasProjectKey } = getTranslator(
-    projectTranslations,
-    language,
-  );
-  const title = tProject(`projects.${project.id}.title`);
+  const { t: tProject } = getTranslator(projectTranslations, language);
+  const modalNode = projectTranslations.modal[project.id];
+
+  const title = tProject(`modal.${project.id}.title`);
+  const stack = tProject(`modal.${project.id}.stack`);
+  const description = tProject(`modal.${project.id}.description`);
+  const builtItems = modalNode.built.map((item, index) => ({
+    key: index,
+    title: item.title[language],
+    text: item.text[language],
+  }));
+  const captions = modalNode.captions.map((item) => item[language]);
 
   return (
     <>
-      <h2 className="project-modal__title">
-        {title}
-      </h2>
+      <h2 className="project-modal__title">{title}</h2>
+
       <dl className="project-modal__meta">
-        <div>
-          <dt>{t('stackLabel')}</dt>
-          <dd>{project.stack.join(', ')}</dd>
-        </div>
-        <div>
-          <dt>{t('dateLabel')}</dt>
-          <dd>
-            <time dateTime={project.date}>
-              {formatDate(project.date, language)}
-            </time>
-          </dd>
-        </div>
+        <dt>{t('stackLabel')}</dt>
+        <dd>{stack}</dd>
       </dl>
 
-      {(project.href || project.githubHref || project.swaggerHref) && (
-        <div className="project-modal__links">
-          {project.href && (
-            <a
-              className="project-modal__link project-modal__link--primary"
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <svg className="project-modal__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="9" />
-                <ellipse cx="12" cy="12" rx="4" ry="9" />
-                <path d="M3 12h18" />
-              </svg>
-              <span>{t('openProject')}</span>
-              <ExternalLinkIcon />
-            </a>
-          )}
-          {project.githubHref && (
-            <a
-              className="project-modal__link"
-              href={project.githubHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="project-modal__link-icon icon-github" aria-hidden="true" />
-              <span>{t('openGithub')}</span>
-              <ExternalLinkIcon />
-            </a>
-          )}
-          {project.swaggerHref && (
-            <a
-              className="project-modal__link project-modal__link--swagger"
-              href={project.swaggerHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <svg className="project-modal__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M9 6H8a1 1 0 0 0-1 1v3l-2 2 2 2v3a1 1 0 0 0 1 1h1M15 6h1a1 1 0 0 1 1 1v3l2 2-2 2v3a1 1 0 0 1-1 1h-1" />
-                <path d="M10 12h.01M12 12h.01M14 12h.01" strokeWidth="2.4" />
-              </svg>
-              <span>{t('openSwagger')}</span>
-              <ExternalLinkIcon />
-            </a>
-          )}
-        </div>
-      )}
-
-      <div className="project-modal__details">
-        {project.details.map((detail, index) => {
-          const detailKey = `projects.${project.id}.details.${index}.text`;
-          const hasDetailText = hasProjectKey(detailKey);
-          const detailText = tProject(detailKey);
-
-          return (
-            <section
-            className="project-modal__detail"
-            key={`${project.id}-${index}`}
+      <div className="project-modal__links">
+        <a
+          className="project-modal__link project-modal__link--primary"
+          href={project.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {project.useDemoLabel ? t('openDemoNoPassword') : t('openProject')}
+        </a>
+        <a
+          className="project-modal__link"
+          href={project.githubHref}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t('openGithub')}
+        </a>
+        {project.storeHref && (
+          <a
+            className="project-modal__text-link"
+            href={project.storeHref}
+            target="_blank"
+            rel="noreferrer"
           >
-            {hasDetailText && <p>{detailText}</p>}
-            {detail.image && (
-              <Image
-                className="project-modal__image"
-                src={detail.image}
-                alt={
-                  hasDetailText
-                    ? detailText
-                    : t('screenshotAlt', { title })
-                }
-                width={1200}
-                height={760}
-                sizes="(max-width: 860px) calc(100vw - 48px), 760px"
-                quality={94}
-              />
+            {t('openChromeWebStore')}
+          </a>
+        )}
+      </div>
+
+      <p className="project-modal__description">{description}</p>
+
+      <div className="project-modal__built">
+        <h3 className="project-modal__built-title">{t('howItsBuilt')}</h3>
+        <ul className="project-modal__built-list">
+          {builtItems.map((item) => (
+            <li key={item.key}>
+              <strong>{item.title}</strong> {item.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="project-modal__screenshots">
+        {project.images.map((image, index) => (
+          <figure className="project-modal__figure" key={image}>
+            <Image
+              className="project-modal__image"
+              src={image}
+              alt={captions[index] || t('screenshotAlt', { title })}
+              width={1200}
+              height={760}
+              sizes="(max-width: 860px) calc(100vw - 36px), 756px"
+              quality={94}
+            />
+            {captions[index] && (
+              <figcaption className="project-modal__caption">
+                {captions[index]}
+              </figcaption>
             )}
-          </section>
-          );
-        })}
+          </figure>
+        ))}
       </div>
     </>
   );
