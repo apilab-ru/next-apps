@@ -25,17 +25,27 @@ export function ExperienceItem({ item, language }: ExperienceItemProps) {
   return (
     <article className="experience__item">
       <div className="experience__heading">
-        <h3 className="experience__company">{t(`${itemPath}.company`)}</h3>
-        <p className="experience__position">{t(`${itemPath}.position`)}</p>
-        <span className="experience__period">
-          <time dateTime={item.from}>{formatDate(item.from, language)}</time>
-          {t('section.rangeConnector')}
-          {item.to ? (
-            <time dateTime={item.to}>{formatDate(item.to, language)}</time>
-          ) : (
-            t('section.present')
-          )}
-        </span>
+        <img
+          src={item.icon}
+          className="experience__icon"
+          width={32}
+          height={32}
+          loading="lazy"
+          alt=""
+        />
+        <div className="experience__heading-text">
+          <h3 className="experience__company">{t(`${itemPath}.company`)}</h3>
+          <p className="experience__position">{t(`${itemPath}.position`)}</p>
+          <span className="experience__period">
+            <time dateTime={item.from}>{formatDate(item.from, language)}</time>
+            {t('section.rangeConnector')}
+            {item.to ? (
+              <time dateTime={item.to}>{formatDate(item.to, language)}</time>
+            ) : (
+              t('section.present')
+            )}
+          </span>
+        </div>
       </div>
       <ul className="experience__description">
         {descriptions.map((description) => (
