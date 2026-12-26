@@ -1,6 +1,5 @@
 import './global.css';
-import { iconsFont, manrope } from './fonts';
-import * as Tooltip from '@radix-ui/react-tooltip';
+import { manrope } from './fonts';
 import { ExpandedStateProvider } from '@/hooks/use-expanded-state';
 
 export const metadata = {
@@ -15,11 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${iconsFont.variable}`}>
+    <html lang="ru" className={manrope.variable}>
       <body>
-        <Tooltip.Provider delayDuration={200}>
-          <ExpandedStateProvider>{children}</ExpandedStateProvider>
-        </Tooltip.Provider>
+        <ExpandedStateProvider>{children}</ExpandedStateProvider>
       </body>
     </html>
   );

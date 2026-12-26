@@ -4,7 +4,6 @@ import {
   render as baseRender,
   screen,
 } from '@testing-library/react';
-import * as Tooltip from '@radix-ui/react-tooltip';
 import Page from '../src/app/page';
 import EnglishPage from '../src/app/en/page';
 import { ExpandedStateProvider } from '../src/hooks/use-expanded-state';
@@ -15,9 +14,7 @@ jest.mock('next/navigation', () => ({
 
 // Mirrors the providers from the root layout.
 const withLayout = (ui: React.ReactElement) => (
-  <Tooltip.Provider>
-    <ExpandedStateProvider>{ui}</ExpandedStateProvider>
-  </Tooltip.Provider>
+  <ExpandedStateProvider>{ui}</ExpandedStateProvider>
 );
 
 const render = (ui: React.ReactElement) => baseRender(withLayout(ui));
