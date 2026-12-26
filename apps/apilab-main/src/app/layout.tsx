@@ -8,6 +8,14 @@ export const metadata = {
     'Создаю продукты от базы данных и API до интерфейса и деплоя: TypeScript, React, Angular, NestJS.',
 };
 
+const GTM_ID = 'GTM-KNPZFZJM';
+
+const GTAG_INIT = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -15,6 +23,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={manrope.variable}>
+      <head>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+        <script dangerouslySetInnerHTML={{ __html: GTAG_INIT }} />
+      </head>
       <body>
         <ExpandedStateProvider>{children}</ExpandedStateProvider>
       </body>

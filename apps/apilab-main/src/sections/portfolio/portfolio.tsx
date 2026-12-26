@@ -20,6 +20,7 @@ const MODAL_PROJECTS: ModalProjectSpec[] = [
       '/img/projects/popup/filecab-1-extension.jpg',
       '/img/projects/popup/filecab-2-library.jpg',
     ],
+    diagrams: ['filecab-sync', 'filecab-catalog', 'filecab-posters'],
   },
   {
     id: 'bsab',
@@ -29,6 +30,7 @@ const MODAL_PROJECTS: ModalProjectSpec[] = [
       '/img/projects/popup/bsab-1-filters.jpg',
       '/img/projects/popup/bsab-2-player.jpg',
     ],
+    diagrams: ['bsab-import'],
   },
   {
     id: 'crm-lang',
@@ -39,6 +41,7 @@ const MODAL_PROJECTS: ModalProjectSpec[] = [
       '/img/projects/popup/crm-1-statistics.jpg',
       '/img/projects/popup/crm-2-schedule.jpg',
     ],
+    diagrams: ['crm-billing'],
   },
 ];
 

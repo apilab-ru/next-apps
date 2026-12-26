@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { getTranslator, type Language } from '@/i18n/i18n';
+import Diagram, { getDiagramTitle } from '@/components/diagram/diagram';
+import type { DiagramId } from '@/components/diagram/model';
 import translations from './translations.json';
 import projectTranslations from '../translations.json';
 
@@ -10,6 +12,8 @@ export interface ModalProjectSpec {
   storeHref?: string;
   useDemoLabel?: boolean;
   images: string[];
+  /** The first one is always shown, the others are collapsed. */
+  diagrams: DiagramId[];
 }
 
 interface ProjectModalContentProps {
@@ -34,6 +38,7 @@ export function ProjectModalContent({
     text: item.text[language],
   }));
   const captions = modalNode.captions.map((item) => item[language]);
+  const [firstDiagram, ...moreDiagrams] = project.diagrams;
 
   return (
     <>
@@ -74,6 +79,22 @@ export function ProjectModalContent({
       </div>
 
       <p className="project-modal__description">{description}</p>
+
+      {firstDiagram && (
+        <div className="project-modal__diagrams">
+          <Diagram id={firstDiagram} language={language} />
+          {moreDiagrams.map((id) => (
+            <details className="project-modal__diagram-more" key={id}>
+              <summary className="project-modal__diagram-summary">
+                {getDiagramTitle(id, language)}
+              </summary>
+              <div className="project-modal__diagram-body">
+                <Diagram id={id} language={language} hideTitle />
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
 
       <div className="project-modal__built">
         <h3 className="project-modal__built-title">{t('howItsBuilt')}</h3>

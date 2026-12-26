@@ -252,8 +252,8 @@
             "en": "Access checked on the server."
           },
           "text": {
-            "ru": "Пять ролей (администратор, менеджер, педагог, ученик и корпоративный клиент) видят только свои данные.",
-            "en": "Five roles (administrator, manager, teacher, student and corporate client) each see only their own data."
+            "ru": "У пяти ролей разный доступ: например, педагог открывает только свои группы, а ученик видит только свои отметки и баланс.",
+            "en": "Five roles have different rights: for example, a teacher opens only their own groups, and a student sees only their own marks and balance."
           }
         },
         {

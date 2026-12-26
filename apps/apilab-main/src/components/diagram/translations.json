@@ -1,0 +1,323 @@
+{
+  "bsab-import": {
+    "title": { "ru": "Как работает Bsab Maps", "en": "How Bsab Maps works" },
+    "sections": {
+      "collect": { "ru": "Сбор карт", "en": "Collecting maps" },
+      "play": { "ru": "Поиск и игра", "en": "Finding and playing" }
+    },
+    "cards": {
+      "beatsaver": {
+        "title": { "ru": "BeatSaver", "en": "BeatSaver" },
+        "text": { "ru": "Новые карты каждые 15 минут", "en": "New maps, every 15 minutes" }
+      },
+      "beatleader": {
+        "title": { "ru": "BeatLeader", "en": "BeatLeader" },
+        "text": { "ru": "Рейтинговые карты 3 раза в неделю", "en": "Ranked maps, 3 times a week" }
+      },
+      "discogs": {
+        "title": { "ru": "Discogs", "en": "Discogs" },
+        "text": { "ru": "Жанры песен каждые 5 минут", "en": "Song genres, every 5 minutes" }
+      },
+      "importer": {
+        "title": { "ru": "Импорт на NestJS", "en": "NestJS importer" },
+        "text": {
+          "ru": "Добавляет только новые карты, обновляет изменённые поля и записывает ошибки",
+          "en": "Adds only new maps, updates changed fields and logs failures"
+        }
+      },
+      "database": {
+        "title": { "ru": "PostgreSQL", "en": "PostgreSQL" },
+        "text": {
+          "ru": "100 000+ карт с индексами для текста и тегов",
+          "en": "100,000+ maps with indexes for text and tags"
+        }
+      },
+      "api": {
+        "title": { "ru": "API поиска", "en": "Search API" },
+        "text": {
+          "ru": "Сначала отдаёт список, а общее число считает отдельно и кеширует",
+          "en": "Sends the list first; the total is counted separately and cached"
+        }
+      },
+      "website": {
+        "title": { "ru": "Сайт на React", "en": "React website" },
+        "text": {
+          "ru": "Фильтры, 3D-просмотр и ссылки, которые сохраняют поиск",
+          "en": "Filters, 3D preview and links that keep the search"
+        }
+      },
+      "companion": {
+        "title": { "ru": "Приложение на ПК игрока", "en": "App on the player's PC" },
+        "text": {
+          "ru": "Управляет установленными картами и плейлистами",
+          "en": "Manages installed maps and game playlists"
+        }
+      }
+    }
+  },
+
+  "crm-billing": {
+    "title": {
+      "ru": "Как CRM списывает деньги за урок",
+      "en": "How the CRM charges for a lesson"
+    },
+    "cards": {
+      "teacher": {
+        "title": { "ru": "Педагог отмечает урок", "en": "Teacher marks a lesson" },
+        "text": {
+          "ru": "Указывает, кто пришёл; менеджер и администратор тоже могут",
+          "en": "Sets who came; managers and administrators can do it too"
+        }
+      },
+      "access": {
+        "title": { "ru": "Symfony проверяет права", "en": "Symfony checks access" },
+        "text": {
+          "ru": "Педагог меняет отметки только в своих группах",
+          "en": "A teacher can only change marks in their own groups"
+        }
+      },
+      "save": {
+        "title": { "ru": "Отметка и списание", "en": "Mark and charge" },
+        "text": {
+          "ru": "Сохраняются вместе: если одно не удалось, не сохранится ничего",
+          "en": "Saved together: if one fails, neither is stored"
+        }
+      },
+      "created": {
+        "title": { "ru": "Списание создано", "en": "Charge created" },
+        "text": { "ru": "По текущей цене группы", "en": "Uses the group's current price" }
+      },
+      "repeated": {
+        "title": { "ru": "Второго списания нет", "en": "No second charge" },
+        "text": {
+          "ru": "PostgreSQL допускает одно списание на отметку",
+          "en": "PostgreSQL allows one charge per mark"
+        }
+      },
+      "removed": {
+        "title": { "ru": "Списание удалено", "en": "Charge removed" },
+        "text": { "ru": "Деньги возвращаются на баланс", "en": "The money returns to the balance" }
+      },
+      "balance": {
+        "title": { "ru": "Баланс", "en": "Balance" },
+        "text": {
+          "ru": "Считается по истории платежей каждого ученика и каждой компании",
+          "en": "Counted from the payment history of each student and each company"
+        }
+      }
+    },
+    "conditions": {
+      "created": { "ru": "первая платная отметка", "en": "first billable mark" },
+      "repeated": { "ru": "ту же отметку сохранили снова", "en": "same mark saved again" },
+      "removed": { "ru": "без оплаты", "en": "not billable" }
+    }
+  },
+
+  "filecab-sync": {
+    "title": {
+      "ru": "Как Filecab синхронизирует данные и не теряет правки",
+      "en": "How Filecab syncs without losing edits"
+    },
+    "cards": {
+      "device": {
+        "title": { "ru": "Устройство", "en": "Device" },
+        "text": {
+          "ru": "Расширение или сайт; сначала сохраняет правку в RxDB",
+          "en": "Extension or website; saves each change in RxDB first"
+        }
+      },
+      "sync": {
+        "title": { "ru": "Синхронизация", "en": "Sync" },
+        "text": {
+          "ru": "Отправляет правку и последнюю известную устройству версию",
+          "en": "Sends the change with the last version this device knows"
+        }
+      },
+      "api": {
+        "title": { "ru": "API на NestJS", "en": "NestJS API" },
+        "text": {
+          "ru": "Блокирует библиотеку и сравнивает версии",
+          "en": "Locks the library and compares versions"
+        }
+      },
+      "saved": {
+        "title": { "ru": "Правка сохранена", "en": "Change saved" },
+        "text": {
+          "ru": "PostgreSQL хранит её с новым номером версии",
+          "en": "PostgreSQL stores it with a new version number"
+        }
+      },
+      "others": {
+        "title": { "ru": "Другие устройства", "en": "Other devices" },
+        "text": {
+          "ru": "Загружают только изменения после своей последней синхронизации",
+          "en": "Download only the changes made since their last sync"
+        }
+      },
+      "repeated": {
+        "title": { "ru": "Ничего не меняется", "en": "Nothing changes" },
+        "text": {
+          "ru": "Повторный запрос не применит правку дважды",
+          "en": "A repeated request can't apply the change twice"
+        }
+      },
+      "conflict": {
+        "title": { "ru": "Сохранены обе версии", "en": "Both versions kept" },
+        "text": {
+          "ru": "Версия сервера остаётся, другая правка хранится на устройстве",
+          "en": "The server version stays, the other edit is saved on the device"
+        }
+      },
+      "choice": {
+        "title": { "ru": "Выбирает пользователь", "en": "User chooses" },
+        "text": {
+          "ru": "Оставить версию сервера или применить свою правку",
+          "en": "Keep the server version or apply their own edit"
+        }
+      }
+    },
+    "conditions": {
+      "saved": { "ru": "версии совпали", "en": "versions match" },
+      "repeated": { "ru": "ту же правку прислали снова", "en": "same change sent again" },
+      "conflict": { "ru": "изменено на другом устройстве", "en": "edited on another device" }
+    }
+  },
+
+  "filecab-catalog": {
+    "title": { "ru": "Как Filecab собирает каталог", "en": "How Filecab builds its catalogue" },
+    "sections": {
+      "import": { "ru": "Импорт", "en": "Import" },
+      "enrichment": { "ru": "Дополнение данных", "en": "Enrichment" }
+    },
+    "cards": {
+      "films": {
+        "title": { "ru": "TMDB", "en": "TMDB" },
+        "text": {
+          "ru": "Фильмы и сериалы: изменения и новинки каждый день",
+          "en": "Films and TV: daily changes and new titles"
+        }
+      },
+      "anime": {
+        "title": { "ru": "Источник аниме", "en": "Anime source" },
+        "text": { "ru": "Ежедневная проверка новых сериалов", "en": "Daily check for new series" }
+      },
+      "job": {
+        "title": { "ru": "Задача импорта", "en": "Import job" },
+        "text": {
+          "ru": "Запоминает позицию и продолжает после перезапуска",
+          "en": "Saves its position, so it continues after a restart"
+        }
+      },
+      "match": {
+        "title": { "ru": "Сверка по ID", "en": "Match by ID" },
+        "text": {
+          "ru": "Обновляет известный тайтл или добавляет новый; названия не сравниваются",
+          "en": "Updates a known title or adds a new one; names are never compared"
+        }
+      },
+      "wikipedia": {
+        "title": { "ru": "Википедия", "en": "Wikipedia" },
+        "text": {
+          "ru": "Английские описания аниме, найденные через Wikidata",
+          "en": "English anime descriptions, found through Wikidata"
+        }
+      },
+      "enrich": {
+        "title": { "ru": "Задача дополнения", "en": "Enrichment job" },
+        "text": {
+          "ru": "Сверяет по ID MyAnimeList и меняет только английский текст",
+          "en": "Matches by MyAnimeList ID and changes only the English text"
+        }
+      },
+      "catalog": {
+        "title": { "ru": "Каталог", "en": "Catalogue" },
+        "text": {
+          "ru": "PostgreSQL хранит одну запись на тайтл со всеми ID источников",
+          "en": "PostgreSQL keeps one record per title, with all its source IDs"
+        }
+      },
+      "libraries": {
+        "title": { "ru": "Библиотеки пользователей", "en": "User libraries" },
+        "text": {
+          "ru": "Устройства получают новые данные при следующей синхронизации; оценки, заметки и прогресс не меняются",
+          "en": "Devices get the new details on their next sync; ratings, notes and progress don't change"
+        }
+      }
+    },
+    "conditions": {
+      "catalog": { "ru": "оба процесса пишут в", "en": "both save to" }
+    }
+  },
+
+  "filecab-posters": {
+    "title": {
+      "ru": "Как Filecab загружает постеры, если TMDB недоступен",
+      "en": "How Filecab loads posters when TMDB is blocked"
+    },
+    "sections": {
+      "daily": { "ru": "Каждый день, заранее", "en": "Every day, in advance" },
+      "open": { "ru": "Когда открывается карточка", "en": "When a card opens" }
+    },
+    "cards": {
+      "worker": {
+        "title": { "ru": "Подбор постеров", "en": "Poster worker" },
+        "text": {
+          "ru": "Сначала тайтлы из библиотек, затем самые популярные",
+          "en": "Takes titles from user libraries first, then the most popular"
+        }
+      },
+      "second": {
+        "title": { "ru": "Второй источник", "en": "Second source" },
+        "text": {
+          "ru": "Ищет ссылки для 250 тайтлов за запрос в пределах дневного лимита",
+          "en": "Finds links for 250 titles per request, within a daily limit"
+        }
+      },
+      "store": {
+        "title": { "ru": "Сервер Filecab", "en": "Filecab server" },
+        "text": {
+          "ru": "Хранит копию постера TMDB, если ссылки нет",
+          "en": "Stores a copy of the TMDB poster if there is no link"
+        }
+      },
+      "test": {
+        "title": { "ru": "Проверка доступа", "en": "Access test" },
+        "text": {
+          "ru": "Браузер загружает одну маленькую картинку с TMDB",
+          "en": "The browser loads one small TMDB image"
+        }
+      },
+      "direct": {
+        "title": { "ru": "Постер TMDB", "en": "TMDB poster" },
+        "text": { "ru": "Загружается напрямую с TMDB", "en": "Loads directly from TMDB" }
+      },
+      "backup": {
+        "title": { "ru": "Запасная ссылка", "en": "Backup link" },
+        "text": {
+          "ru": "Второй источник или копия на сервере Filecab",
+          "en": "The second source or the copy on the Filecab server"
+        }
+      },
+      "download": {
+        "title": { "ru": "Одна загрузка", "en": "One download" },
+        "text": {
+          "ru": "Сервер скачивает постер один раз, даже если его просят многие сразу",
+          "en": "The server gets the poster once, even if many users ask at the same time"
+        }
+      },
+      "poster": {
+        "title": { "ru": "Постер на карточке", "en": "Poster on the card" },
+        "text": {
+          "ru": "Если одна ссылка не сработала, карточка пробует другую",
+          "en": "If one link fails, the card tries the other one"
+        }
+      }
+    },
+    "conditions": {
+      "direct": { "ru": "TMDB открыт", "en": "TMDB loads" },
+      "backup": { "ru": "TMDB недоступен", "en": "TMDB blocked" },
+      "download": { "ru": "копии нет", "en": "copy missing" },
+      "works": { "ru": "ссылка работает", "en": "link works" }
+    }
+  }
+}

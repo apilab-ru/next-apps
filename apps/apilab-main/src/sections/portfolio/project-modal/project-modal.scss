@@ -168,6 +168,43 @@
     line-height: 1.6;
   }
 
+  &__diagrams {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  &__diagram-more {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 14px;
+  }
+
+  &__diagram-summary {
+    color: var(--color-text-primary);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+    cursor: pointer;
+
+    &::marker {
+      color: var(--color-accent-link);
+    }
+
+    &:hover {
+      color: var(--color-accent-link);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-accent-link);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__diagram-body {
+    margin-top: 14px;
+  }
+
   &__built {
     margin-top: 24px;
   }
